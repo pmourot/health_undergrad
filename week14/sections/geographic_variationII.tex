@@ -1,0 +1,620 @@
+
+%---------------------------------------------------------------------
+\begin{frame}{Large variation in healthcare utilization across U.S. regions}
+
+      \begin{center}
+          \includegraphics[height=0.85\textheight]{input/dartmouth_map_reimbursement.pdf}
+      \end{center}
+  \vspace{-3mm}
+
+  {\scriptsize From Dartmouth Atlas Project \href{https://www.dartmouthatlas.org/interactive-apps/medicare-reimbursements/}{\underline{website}}.}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Last week}
+        
+    Regional variation in healthcare spending in Medicare
+    \begin{enumerate}
+        \item Some is due to productivity spillovers and comparative advantages
+        \item About half is driven by patients, half is ``place''
+        \item Cardiologists take very little with them: they comply with the environment
+    \end{enumerate}
+    \vspace{3mm}
+
+    Specificity of Medicare: prices ``fixed''
+    \begin{enumerate}
+        \item Evidence holds prices constant: variation in quantities/intensity
+        \item What about regional variation with private insurance? \newbold{Adds the price.}
+    \end{enumerate}
+    \vspace{3mm}
+
+    What if patients travel for care? \newbold{Next week}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Today}
+        
+    Specificity of Medicare: prices ``fixed''
+    \begin{enumerate}
+        \item Evidence holds prices constant: variation in quantities/intensity
+        \item What about regional variation with private insurance? \newbold{Adds the price.}
+    \end{enumerate}
+    \vspace{3mm}
+
+    What if patients \newbold{travel} for care?
+\end{frame}
+%---------------------------------------------------------------------
+\section{What is driving regional variations? (continued)}
+%---------------------------------------------------------------------
+\subsection{What about non-Medicare spending?}
+%---------------------------------------------------------------------
+\begin{frame}{This paper: Cooper, Craig, Gaynor, Van Reenen 2019}
+    \vspace{-10mm}
+    {\scriptsize Cooper, Zack, Stuart V. Craig, Martin Gaynor, and John Van Reenen.
+    ``The price ain’t right? Hospital prices and health spending on the privately insured.'' The Quarterly Journal of Economics 134, no. 1 (2019): 51-107.}
+    \vspace{5mm}
+
+    What this paper does 
+    \begin{enumerate}
+        \item Studies regional variation in healthcare spending for \newbold{private insurance}\\
+        $\implies$ Separate role for prices from role for quantities
+
+        \item Focusing on price: documents variation \newbold{across and within} providers
+
+        \item Causes of price variation\\
+        $\implies$ Role of competition in line with \newbold{bargaining models}
+    \end{enumerate}
+
+    %Note: risk adjsut with only age and sex
+    %7 procedures sample: Hip and knee, cesarean, vaginal births, PTCA, diagnostic colonoscopies, MRI lower limb without contrast
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Data: Health Care Cost Institute (HCCI) 2007 to 2011}
+    
+\begin{columns}
+    \begin{column}{0.6\textwidth}
+        \includegraphics[height=0.7\textheight]{input/CCGR_OAfig1.pdf}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+    {\small
+    \begin{itemize}
+        \item Three of five largest insurers (Aetna, Humana, UnitedHealthcare)
+        \item 88.7 million unique beneficiaries
+        \item Match to hospital information (system affiliation: AHA data)
+        % \item Coverage: see maps
+        % \item Note: cannot see identity of insurer on each claim!
+    \end{itemize}
+    \par}
+    \end{column}
+\end{columns}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Computing hospital prices: challenges}
+
+    % note: price include payments made by insurer + patient
+
+    Getting a measure of \textit{price} for a specific disease (DRG) is not straightforward
+    \begin{itemize}
+        \item Adjust for patient observables: age and sex
+        \item Adjust for DRG: some DRGs are more expensive than others
+        \item Adjust for quality: observable quality measures for hospitals
+    \end{itemize}
+    $\implies$ Extract the hospital-year part (``hospital price index'') of the insurer payment after adjusting for these factors
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Summary statistics on prices}
+    
+    \begin{center}
+        \only<1>{\includegraphics[height=0.75\textheight]{input/CCGR_OAtab4.pdf}}
+        \only<2>{\includegraphics[height=0.75\textheight]{input/CCGR_OAtab4H.pdf}}
+        \only<3>{\includegraphics[height=0.75\textheight]{input/CCGR_OAtab4H2.pdf}}
+    \end{center}
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Summary statistics on prices: 2011}
+    
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/CCGR_fig1.pdf}
+    \end{center}
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Regional variation: spending}
+    
+    \begin{center}
+        \only<1>{\includegraphics[height=0.85\textheight]{input/CCGR_fig2a.pdf}}
+        \only<2>{\includegraphics[height=0.5\textheight]{input/CCGR_fig2a.pdf}
+        \includegraphics[height=0.5\textheight]{input/CCGR_OAfig5a.pdf}}
+    \end{center}
+
+    \only<2>{{\scriptsize Privately insured (left) vs Medicare (right)}}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Regional variation: Medicare vs privately insured}
+    
+    Are they correlated?
+    \begin{itemize}
+        \item Correlation Medicare-privately insured spending: 0.04
+        \item With more similar demographic profile: still only 0.165
+    \end{itemize}
+    \vspace{3mm}
+
+    Are quantities correlated?
+    \begin{itemize}
+        \item Correlation prices: 0.203 (previous table)
+        \item Fixed price spendings: correlations is 0.536
+        \item Hospital-level DRG weights: correlation 0.659
+    \end{itemize}
+    \vspace{3mm}
+
+    $\implies$ Quantities more correlated than prices
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Regional variation: prices}
+    
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/CCGR_fig2b.pdf}
+    \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+%\subsubsection{Hospital-level price variation: across and within}
+%---------------------------------------------------------------------
+\begin{frame}{Variation across hospital for specific procedures}
+    
+    \only<1>{
+    \begin{center}
+        \includegraphics[height=0.75\textheight]{input/CCGR_fig3a.pdf}
+    \end{center}
+    \vspace{-2mm}
+
+    $\implies$ What about unobserved differences in patients or quality?\\
+    $\implies$ Let's look at a very homogenous procedure: MRI
+    }
+
+    \only<2>{
+        \begin{center}
+            \includegraphics[height=0.9\textheight]{input/CCGR_fig3.pdf}
+        \end{center}
+    }
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Prices vary even \textit{within} hospitals}
+    
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/CCGR_fig6.pdf}
+    \end{center}
+
+    %One specific procedure: vaginal delivery
+    % Same hospital: same procedure, two types of contracts
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Taking stock}
+    
+    Descriptives so far
+    \begin{itemize}
+        \item Large regional variation in spending
+        \begin{itemize}
+            \item Half is due to price, half is due to quantities
+            \item Quantity variation correlated with Medicare quantity variation ...
+            \item ... but not prices
+        \end{itemize}
+
+        \item Price variation: substantial across regions but also within regions
+        \begin{itemize}
+            \item Across hospitals
+            \item But also within hospitals
+        \end{itemize}
+    \end{itemize}
+    \vspace{3mm}
+
+    Then they look at determinants for prices: \newbold{bargaining with health insurers}
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Conclusion}
+
+    This paper
+    \begin{enumerate}
+        \item Derives a number of \newbold{facts} on spending for the \newbold{privately insured}
+        \begin{itemize}
+            \item Variation across regions weakly correlated with Medicare variation\\
+            $\implies$ Quantity variation correlated with Medicare\\
+            $\implies$ Prices much less correlated
+        \end{itemize}
+
+        \item What determines prices and their variation across/within hospitals?
+        \begin{itemize}
+            \item Documents substantial variation in prices across and within hospitals
+            \item Uses contract types to infer the role of bargaining power with health insurers
+            % \begin{itemize}
+            %     \item Clever way to identify contract types in data
+            %     \item Relates it to proxies for market structure
+            % \end{itemize}
+        \end{itemize}
+        $\implies$ Prices variation consistent with role of \newbold{bargaining power} for hospitals
+    \end{enumerate}
+
+        %Reflexion: this paper is actually a very descriptive paper, no causal inference but highly influential
+        % Smart way to make the data speak on a very important topic
+
+\end{frame}
+%---------------------------------------------------------------------
+\subsection{What if patients travel for care?}
+%---------------------------------------------------------------------
+\begin{frame}{Back to map on healthcare utilization across U.S. regions}
+
+    \begin{center}
+        \includegraphics[width=0.65\textwidth]{input/map_hrr_consumption_noER_noSNFs.png}
+    \end{center}
+
+    What if part of this region-level consumption was produced somewhere else? \newbold{Patients can travel for care.}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Optional problem set 6}
+
+    \textit{You are part of an expert team of economists working for the U.S. government.
+    Your team has been tasked with evaluating access to care for patients across the country,
+    especially to evaluate the access to care for patients in rural and less populous areas.
+    For now, your team is in charge of gathering data and information on the supply of healthcare services across the country.
+    You need to put together some descriptives to better understand how things are currently.}
+
+    \vspace{5mm}
+
+    \textit{You want to use the NPPES dataset to get a sense of the geographic distribution of medical services across regions of the U.S.
+    You would like to \textbf{examine whether specific specialists are more likely to be found in larger cities or regions}.
+    You have the sense that this is true anecdotically, but you want to see how true this is in the data.
+    }
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Optional problem set 6}
+
+    Walked you through several steps of data analysis
+    \begin{enumerate}
+
+        \item Data choice and cleaning: 
+        \begin{itemize}
+            \item Made you explore a \href{https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service}{publicly available dataset}: \textit{Medicare Physician \& Other Practitioners - by Provider and Service (PUF)}\\
+            $\implies$ After some explorations of the data using summary statistics, the data dictionary, and some research on the web: the data is not ideal for your purpose
+
+            \item We turned to another source of data that seemed more appropriate for your goal: the \textit{NPPES} data.
+        \end{itemize}
+    \end{enumerate}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Optional problem set 6}
+
+    Walked you through several steps of data analysis
+    \begin{enumerate}
+        \item[2.] Analysis: compute \textit{population elasticities} for each specialty $S$
+        \begin{align*}
+            \ln N^S_i = \beta^S \ln pop_i + \epsilon_i
+        \end{align*}
+        where $N^S_i$ is the total number of physicians in specialty $S$ in region $i$.\\
+        Why? Tells you how responsive to population size the number of physicians in a given specialty is.
+    \end{enumerate}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Optional problem set 6: final graph}
+\begin{center}
+    \only<1>{\includegraphics[width=0.6\textwidth]{./input/elasticity_scatter.pdf}}
+    \only<2>{\includegraphics[width=0.45\textwidth]{./input/elasticity_scatter.pdf}}
+\end{center}
+\vspace{-7mm}
+Note: slope $\sim$ -0.04.\\
+\only<2>{
+    $\implies$ Rarer specialists (e.g. transplant surgeons) are more responsive to population size than more common specialists (e.g. family practice).\\
+    $\rightarrow$ Specialists are more likely to be found in larger cities or regions than GPs\\
+    \textit{You showed this is a general fact, not just an anecdotal observation.}
+}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Specialists are more likely to be in more populated regions}
+
+    \begin{center}
+        \includegraphics[width=0.65\textwidth]{input/popela_phys_NPPES_percapita_hrr.eps}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Rarely used equipment has higher population elasticities}
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{input/popelas_equip_freqpc_hrr_scatter.eps}
+\end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{At procedure level?}
+
+    \begin{center}
+        \only<1>{\includegraphics[width=0.65\textwidth]{input/elas_confidential_per_capita_hrr_proc_pop_combined1_binscatter.eps}}
+        \only<2>{\includegraphics[width=0.65\textwidth]{input/elas_confidential_per_capita_hrr_proc_pop_combined_binscatter.eps}}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Maps: consumption (left) \newbold{and production} (right)}
+
+    \begin{center}
+        \includegraphics[width=0.45\textwidth]{input/map_hrr_consumption_noER_noSNFs.png}
+        \includegraphics[width=0.45\textwidth]{input/map_hrr_production_noER_noSNFs.png}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{When one starts thinking of trade in medical services...}
+
+    If patients travel for care
+    \begin{enumerate}
+        \item What does that mean for our interpretation of variation in spending across regions?
+        \item More concentrated production than consumption: \\
+        Why do patients travel for care? \newbold{Economies of scale}\\
+        { \color{gray} (Remember the productivity spillovers of Chandra and Staiger (2007))}
+        \item What does that mean for access to care for patients?
+    \end{enumerate}
+    \vspace{5mm}
+
+    $\implies$ Dingel, Jonathan I., Joshua D. Gottlieb, Maya Lozinski, and Pauline Mourot.
+    Market size and trade in medical services. No. w31030. National Bureau of Economic Research, 2023.
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{This paper: Dingel, Gottlieb, Lozinski, Mourot 2024}
+    \vspace{-5mm}
+    {\scriptsize Dingel, Jonathan, Gottlieb, Joshua D, Lozinski, Maya, and Mourot, Pauline.
+    ``Market size and trade in medical services.'' No. w31030. National Bureau of Economic Research, 2024.}
+    \vspace{5mm}
+
+    What this paper does 
+    \begin{enumerate}
+        \item Show that patients travel for care, especially for specialized care
+        \item \newbold{Proximity-concentration trade-off}
+        \begin{itemize}
+            \item Economies of scale to produce healthcare service: productivity gains from concentrating production
+            \item But also costs of distance: patients have to travel to get care
+            \item Equity: lower SES patients are less willing to travel for care
+        \end{itemize}
+        \item Policy levers: output subsidy versus travel subsidy
+    \end{enumerate}
+    
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Production\only<1|handout:0>{ of medical services}\only<2>{, consumption, trade,} and market size}
+\hypertarget{data:marketsizegraph}{}
+\vspace{-2mm}
+\begin{center}
+\only<1|handout:0>{\includegraphics[height=0.95\textheight]{input/pop_elas_production_hrr_all_noER_noSNFs_notext.eps}}
+\only<2>{
+\includegraphics[height=0.95\textheight]{input/pop_elas_prodconstrade_hrr_all_noER_noSNFs_notext.eps}
+}
+\end{center}
+% \vspace{-5mm}
+% %\hyperlink{appendix:empirics:marketsize:scatter:HRR}{\beamergotobutton{HRR scatterplots}}
+% \hyperlink{appendix:intro:marketsizegraph:CBSA}{\beamergotobutton{CBSAs}}
+% \hyperlink{appendix:intro:marketsizegraph:professional:HRR}{\beamergotobutton{Professional fees: HRRs}}
+% \hyperlink{appendix:intro:marketsizegraph:professional:CBSA}{\beamergotobutton{Professional fees: CBSAs}}
+% \hyperlink{appendix:intro:marketsizegraph:facility:HRR}{\beamergotobutton{Facility fees: HRRs}}
+% \hyperlink{appendix:intro:marketsizegraph:facility:CBSA}{\beamergotobutton{Facility fees: CBSAs}} \\
+% \vspace{-2mm}
+% \hyperlink{appendix:intro:maps:prodconsratio}{\beamergotobutton{Map: Ratio}}
+% \hyperlink{appendix:intro:maps:grossexports}{\beamergotobutton{Map: Gross exports}}
+
+% \note{
+% 	Prior studies show larger markets have more doctors and more specialists. Here, we're looking at procedures produced.
+% 	You can infer net exports from production minus consumption,
+% 	but the export and import series reveal gross trade exceeds net trade
+
+% 	In the smallest regions, 1/3 of consumption is imported.
+
+% 	19\% of production is exported (vs 68\% for manufactures).
+% }
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Trade declines with distance}
+\hypertarget{empirics:bilateraldistance}{}
+\vspace{1mm}
+\begin{columns}
+\hspace{-1cm}
+\begin{column}{0.49\textwidth}
+	\includegraphics[width=1.13\textwidth]{input/distances_hrr_in_vs_out_slides_total_trade.eps}
+\end{column}
+\begin{column}{0.49\textwidth}
+	\includegraphics[width=1.13\textwidth]{input/dist_trade_FWLintensive_extensive_hrr_total_trade_slides.eps}
+\end{column}
+\end{columns}
+% \hyperlink{appendix:empirics:bilateraldistance:cbsa}{\beamergotobutton{CBSAs}}
+% \hyperlink{appendix:empirics:intraproctrade}{\beamergotobutton{Intra-procedure trade}}
+% \hyperlink{appendix:empirics:FWLtrade:frequency}{\beamergotobutton{By frequency}}
+% \hyperlink{appendix:empirics:adjacency}{\beamergotobutton{By adjacency}}
+% \hyperlink{appendix:empirics:hrrboundaries}{\beamergotobutton{HRR border effect}}
+% \note{
+% 	Trade declines rapidly with distance.
+% 	The distance elasticity from OLS using only positive trade flows is -1.01.
+% 	The distance elasticity will be -1.6 to -2.0 in the PPML regressions.
+% }
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Higher-SES patients are more willing to travel}
+        \begin{center}
+        \includegraphics[height=0.84\textheight]{input/graph_gravity_hrr_byincome_deciles_total_trade.eps}
+        \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Understanding these patterns}
+The geography of US medical services:
+\begin{itemize}
+	\item Large markets are net exporters
+	\item Traveling for care is costly
+\end{itemize}
+\medskip
+Are large markets net exporters because they have more patients?
+\begin{itemize}
+%Estimate alpha first ordering:
+%\item Are there regional increasing returns to scale?
+%\item Are scale economies so strong higher demand generates net exports?
+%Test the HME first ordering:
+\item Are there regional increasing returns to scale in medicine? \only<2>{\newbold{Yes.}}
+\item Are they so large that higher demand generates net exports? \only<2>{\newbold{Yes.}}
+\end{itemize}
+\medskip
+How might policies change these geographic patterns?
+\begin{itemize}
+%\item Where is the marginal return to subsidizing production highest?
+\item What happens if government subsidizes travel?
+\end{itemize}
+	\note{from Pauline:
+		Our paper ties the observed patterns in the geographic distribution of production and consumption 
+		of healthcare services to economies of scale.
+	{\scriptsize	
+
+	[We don't say it's the only explanation, we say it is one explanation that seems quantitatively important 
+	AND has immediate consequences for the tradeoffs facing policy makers.]
+
+	[Part 1] To do so, we first show that we can estimate the scale elasticity using a simple model and that it is large.
+	(However, a large scale elasticity is not sufficient to produce the patterns we see, 
+	i.e. where large cities are net exporters to smaller cities.)
+
+	[Part 2] We then show that the scale elasticity is large enough to explain the patterns of
+	 production and consumption across space (i.e. patterns of trade).
+	To do so, we use modern trade theory and test the home market effect using CDKW-style results.
+	We find a strong home market effect, suggesting that economies of scale are large enough to make larger regions 
+	net exporters of medical services to smaller regions.
+
+	[Part 3] Tying the patterns of trade to economies of scale further, we show that services traded
+	 are rarer procedures produced by rarer specialties.
+	We show theoretically that this is consistent with economies of scale, since 
+	rarer services are more sensitive to scale, even when on the same iso-cost curve.
+
+	\ldots + mechanisms
+}
+	}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Larger markets produce greater set of procedures}
+    \hypertarget{empirics:procedurecount}{}
+    \begin{center}
+    %\includegraphics[height=0.80\textheight]{input/log_procedures_to_market_size_proctype_hrr.eps}
+    \includegraphics[width=0.49\textwidth]{input/procedures_to_market_size_proctype_hrr_production_rescale1.eps}
+    \includegraphics[width=0.49\textwidth]{input/procedures_to_market_size_proctype_hrr_consumption_rescale1.eps}
+    \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Common and rare procedures:~2 examples}
+\begin{itemize}
+	\item Colonoscopy \input{input/N_G0121.tex}
+	\item Implanting LVAD---pump for severe heart failure patients \input{input/N_33979.tex}
+\end{itemize}
+\begin{center}
+	\begin{columns}
+	\begin{column}{0.2\textwidth}
+		\includegraphics[height=0.6\textheight]{input/LVAD_Detail.png}
+	\end{column}
+	\begin{column}{0.4\textwidth}
+		\includegraphics[height=0.6\textheight]{input/LVAD_Overview.jpg}
+	\end{column}
+	\end{columns}
+\end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Example procedures: Trade in colonoscopy \& LVAD}
+\begin{center}
+	\resizebox{!}{0.45\textheight}{\input{input/stats_picked_procedures.tex}}
+\end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Smaller places more likely to import specialty procedures}
+	\begin{center}
+		\includegraphics[height=0.85\textheight]{input/binscatter_hrr_specialist_performing_market_size_imports.eps}
+	\end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Larger regions \& imported care have more experienced physicians}
+
+	\begin{columns}
+	\begin{column}{0.68\textwidth}
+		\includegraphics[width=\textwidth]{input/binscatter_experience_pop_hrr_cons_new_rescale.eps}
+	\end{column}
+	\begin{column}{0.30\textwidth}
+		{\footnotesize
+		\begin{itemize}
+		\item Physician experience: number of times billing the service code over past year (scaled by code's mean)
+		\item Average experience across codes, weighted by spending (scaled by mean across HRRs)
+		\item Imported care provided by more experienced physicians than locally provided care, at any population size
+		\end{itemize}
+		}
+	\end{column}
+	\end{columns}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Larger regions \& imported care use rare equipment more}
+		\vspace{2mm}
+		\begin{columns}
+		\begin{column}{0.68\textwidth}
+			\includegraphics[width=\textwidth]{input/binscatter_hrr_rare_equip_market_size_imports.eps}
+		\end{column}
+		\begin{column}{0.30\textwidth}
+			{\footnotesize
+			\begin{itemize}
+			\item Imports are more likely performed with rare equipment
+			\item Larger regions more likely to use rare equipment for locally produced care
+			\end{itemize}
+			}
+		\end{column}
+		\end{columns}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Dingel, Gottlieb, Lozinski, Mourot 2024: Conclusion}
+    
+    Patient travel for care. Why is this important?
+    \begin{enumerate}
+        \item Measuring access to care: depends on how far you are to high-quality regions, not only how many doctors you have locally
+        \item Concentrating production: there are quality gains (scale elasticity $\sim$ 0.6)\\
+        $\rightarrow$ Moving a doctor from Boston to a smaller city in MA will not keep the quality of care produced by the doctor constant
+        \item Health policy to give access to care
+        \begin{itemize}
+            \item Subsidize production or subsidize travel?
+            \item Subsidize low-SES patients more
+        \end{itemize}
+    \end{enumerate}
+    \vspace{3mm}
+
+    Podcast from Josh and Jonathan on this paper \href{https://bfi.uchicago.edu/podcast/sometimes-bigger-is-better-the-case-for-bringing-rural-healthcare-to-urban-hospitals/}{here}.
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{}
+    \begin{center}
+    \Large \textcolor{maroon}{Wrapping up}
+    \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{What (I hope) you have learned in this class}
+    
+    We covered a lot!
+    \begin{itemize}
+        \item The demand for health
+        \item The demand for health insurance \& understanding a health insurance plan
+        \item Moral hazard
+        \item Information economics: imperfect information \& adverse selection
+        \item The ACA in details
+        \item Healthcare providers: hospitals, doctors, nurses
+        \item Provider payments \& incentives
+        \item Pharmaceuticals: R\&D and drug pricing
+        \item Antitrust
+        \item Geographic variation in healthcare
+    \end{itemize}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Thank you!}
+    
+    \newbold{Thank you for a great semester!}
+\end{frame}
+%---------------------------------------------------------------------

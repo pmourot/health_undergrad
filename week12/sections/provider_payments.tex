@@ -1,0 +1,651 @@
+
+%=====================================================================
+% SECTION 1: A word on Midterm 2
+%=====================================================================
+%\section{A word on Midterm 2}
+%---------------------------------------------------------------------
+\begin{frame}{A word on Midterm 2}
+
+    Some statistics
+    \begin{itemize}
+        \item Average score: 76.3
+        \item Median score: 77
+        \item Standard deviation: 12.69
+        \item Range: 50
+    \end{itemize}
+
+    \vspace{5mm}
+
+
+    It shows some of you are working hard: the distribution is tighter around the mean (less dispersion)
+    % Range was 74 for the first midterm
+
+
+\end{frame}
+%---------------------------------------------------------------------
+
+%=====================================================================
+% SECTION 3: Fee for service
+%=====================================================================
+%---------------------------------------------------------------------
+\begin{frame}{How could we pay healthcare providers?}
+
+We will focus on \newbold{Medicare} for this first part of the class.\\
+
+\vspace{3mm}
+
+Imagine you are in charge of \newbold{setting up a payment system for Medicare patients}.
+You first task is to figure out how to pay doctors.
+How would you pay them for the delivery of healthcare services?
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{How could we pay healthcare providers?}
+
+Potential payment models?
+\begin{itemize}
+    \item Pay per patient (capitation)
+    \item Pay a salary
+    \item Pay per service (fee-for-service)
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\section{Fee for service}
+%---------------------------------------------------------------------
+\begin{frame}{Fee for service: definitions}
+
+\newbold{Fee-for-service (FFS)} is a healthcare payment model where providers
+are paid separately for each service they deliver.
+In this model, providers receive a payment for every test, procedure,
+or consultation they perform.\\
+$\implies$ Prices are \textbf{set} by the government, not determined by the market.
+
+\vspace{0.5em}
+
+Who decides?
+\begin{itemize}
+    \item \textbf{Physicians} via the Relative Value Scale Update Committee (RUC) convened by the AMA
+    \item \textbf{Government} (CMS) sets final prices based on recommendations and policy goals
+    \begin{itemize}
+        \item Reviews RUC recommendations
+        \item Adjusts for policy goals and constraints
+    \end{itemize}
+    $\implies$ Publishes final prices in the \textit{Medicare Physician Fee Schedule}
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Fee for service: what it looks like}
+
+    {\scriptsize
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllc}
+\hline
+\textbf{Service / Procedure} & \textbf{CPT Code} & \textbf{Description} & \textbf{FFS Payment (\$)} \\
+\hline
+CABG (1 arterial graft) & 33533 & Coronary artery bypass (arterial graft) & 2,500--3,500 \\
+Hip replacement & 27130 & Total hip arthroplasty & 1,500--2,500 \\
+Office visit (15 min) & 99213 & Established patient, low/mod complexity & 90--130 \\
+Office visit (30 min) & 99214 & Established patient, moderate complexity & 130--190 \\
+MRI (brain, no contrast) & 70551 & MRI brain without contrast & 300--500 \\
+\hline
+\end{tabular}
+\end{table}
+}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Fee for service: how is it determined?}
+
+\textbf{Step 1: Assign Relative Value Units (RVUs)}
+\begin{itemize}
+    \item Each CPT code is assigned three components:
+    \begin{itemize}
+        \item \textit{Work RVU}: physician time, effort, skill
+        \item \textit{Practice Expense RVU}: staff, equipment, overhead
+        \item \textit{Malpractice RVU}: liability costs
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.5em}
+
+\textbf{Step 2}: Adjust for geography - local variation in wages, rent, and input prices
+\begin{itemize}
+    \item RVUs are multiplied by the \textit{Geographic Practice Cost Index (GPCI)}
+\end{itemize}
+
+\vspace{0.5em}
+
+\textbf{Step 3}: Convert to dollars
+\begin{itemize}
+    \item Multiply adjusted RVUs by a national \textit{conversion factor} (updated annually)
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Fee for service: how is it determined?}
+
+\textbf{Final formula:}
+\begin{align*}
+\text{Payment} = \big( RVU^{work} + RVU^{pe} + RVU^{mp} \big) \times \text{GPCI} \times \text{Conversion Factor}
+\end{align*}
+
+\vspace{5mm}
+
+There can be additional adjustments (facility vs. non-facility, multiple procedures, etc.),
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Fee for service: key implications}
+
+\textbf{Key implication:}
+\begin{itemize}
+    \item Prices are \textit{administered}, but vary across space and settings
+    \begin{itemize}
+        \item Meant to reflect differences in costs and resources
+        \item Government \& Physicians
+    \end{itemize}
+    \item Fixed per procedure based on coding
+\end{itemize}
+\vspace{3mm}
+$\implies$ Which incentives does this create for providers?
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Agency problems}
+
+Definition: Physicians act as agents for patients, but their incentives may not align.
+
+\vspace{0.5em}
+
+Principal--agent relationship
+\begin{itemize}
+    \item Principal: Patient (wants appropriate, high-value care)
+    \item Agent: Physician (makes treatment decisions)
+    \item Information asymmetry: Physician knows more than patient
+\end{itemize}
+$\implies$ Potential for \newbold{agency problems} where physician decisions
+may not fully align with patient welfare:
+    \begin{itemize}
+        \item[-] Financial incentives (e.g., fee-for-service)
+        \item[-] Practice patterns / habits
+        \item[-] Organizational constraints
+    \end{itemize}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Fee-for-service: agency problems}
+
+What agency problems do you think might arise under fee-for-service payment?
+\only<1>{
+    \vspace{25mm}
+}
+\only<2>{
+    \begin{itemize}
+        \item Incentives to provide more services: ``too much'' care
+        {\color{white}
+        \item[] Potential for over-provision of low-value care\\
+        \vspace{1em}
+        }
+    \end{itemize}
+}
+\only<3>{
+    \begin{itemize}
+        \item Incentives to provide more services: ``too much'' care
+        \item Incentives to provide more intensive care (e.g., more expensive procedures)
+    \end{itemize}
+    $\implies$ Physician-induced demand
+}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Physician-induced demand: is it true?}
+
+    We will see two examples (among many):
+    \begin{itemize}
+        \item C-sections versus vaginal delivery {\color{gray} Johnson and Rehavi (2016)}
+        \item Use of a chemtotherapy drug (paclitaxel) {\color{gray} Jacobson, Earle, Price, and Newhouse (2010)}
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Johnson \& Rehavi (2016)}
+
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{./input/JohnsonRehavi2016_front.pdf}
+    \end{center}
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Johnson \& Rehavi (2016) - Raw C-section rates}
+
+
+    \begin{center}
+        \only<1>{
+                \vspace{-5mm}
+
+                \includegraphics[width=0.8\textwidth]{./input/JohnsonRehavi2016_tab20.pdf}}
+        \only<2>{\includegraphics[width=0.8\textwidth]{./input/JohnsonRehavi2016_tab2.pdf}}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Johnson \& Rehavi (2016) - OLS results}
+
+    \vspace{-5mm}
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{./input/JohnsonRehavi2016_tab3.pdf}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Johnson \& Rehavi (2016) - Main findings}
+
+    Compares C-section rates for non-physician vs physician mothers in CA and TX
+    \begin{itemize}
+        \item After controlling for observable characteristics, physician mothers are \textbf{less likely} (7-9 percent) to have a C-section than non-physician mothers
+        \begin{itemize}
+            \item This varies with the physicians' medical knowledge relevance (specialty)
+        \end{itemize}
+        \item HMOs have lower C-section rates than non-HMOs: better aligned incentives
+        \begin{itemize}
+            \item Only true for non-physician mothers
+        \end{itemize}
+   \end{itemize}
+    \vspace{3mm}
+
+    Does it matter for health? \newbold{Yes}.
+    \begin{itemize}
+        \item Physician mothers have better health outcomes
+    \end{itemize}
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Paclitaxel: a case study}
+
+    Government report in 2004: Paclitaxel (a chemotherapy drug) was reimbursed \textbf{six times} the rate of what it costs them to buy\\
+    January 2005: Medicare's reimbursement for Paclitaxel \$2,000 $\to$ \$250 per dose\\
+    \vspace{5mm}
+
+    What do you think happened?
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Paclitaxel: a case study}
+
+    \vspace{-20mm}
+    \begin{center}
+        \includegraphics[width=1\textwidth]{./input/GrossNotobook_PAclitaxel.pdf}
+    \end{center}
+
+    \vspace{-3mm}
+
+    {\tiny Source: Gross \& Noto's book on Jacobson, Earle, Price, and Newhouse (2010).}
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Physician-induced demand: is it true? \newbold{Yes}}
+
+    We saw:
+    \begin{itemize}
+        \item Example of provision of C-sections {\color{gray} Johnson and Rehavi (2016)}
+        \item Paclitaxel case study {\color{gray} Jacobson, Earle, Price, and Newhouse (2010)}
+    \end{itemize}
+    \vspace{5mm}
+
+    $\implies$ Physicians and hospitals respond to financial incentives: \newbold{how we pay them matters greatly}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Healthcare providers \& financial incentives}
+
+    If you want to go further: Long-Term Care Hospitals (LTCHs) and the ``magic day''\\
+    $\implies$ See Eliason, Grieco, McDevitt, and Roberts (2018) [optional reading on Blackboard]
+
+    \vspace{-25mm}
+
+    \begin{center}
+        \includegraphics[width=0.5\textwidth]{./input/GrossNotobook_LTCH.pdf}
+    \end{center}
+
+
+\end{frame}
+%---------------------------------------------------------------------
+%TO ADD NEXT YEAR TO HAVE TWO CLASSES: LTCH AND MAGIC DAY
+% Non-linearities in payment
+%=====================================================================
+% SECTION 4: DRG payments
+%=====================================================================
+\section{DRG payments}
+%---------------------------------------------------------------------
+\begin{frame}{DRG payments: context}
+
+Context
+\begin{itemize}
+    \item Hospitals paid per service $\Rightarrow$ incentive to increase volume
+    \item Rising costs in the 1960s--1970s (Medicare/Medicaid expansion)
+    \item Little incentive for efficiency or cost control
+\end{itemize}
+
+\vspace{0.5em}
+
+Policy response: \newbold{Prospective payment}
+\begin{itemize}
+    \item Shift from \textit{retrospective} (cost-based) to \textit{prospective} payment
+    \item Fixed payment per hospital stay, set in advance
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{DRG payments: how it works}
+
+\newbold{Diagnosis-Related Groups (DRGs)}
+\begin{itemize}
+    \item Adopted by Medicare in 1983 under the Prospective Payment System (PPS)
+    \item Patients classified into \textbf{Diagnosis-Related Groups (DRGs)}: diagnoses codes and main procedures performed
+    \item Each DRG groups clinically similar cases with similar expected costs
+    \item Expanded/refined notably in 2007-2008
+    %More severity details and refinements
+\end{itemize}
+
+\vspace{0.5em}
+
+Key idea: pay per case, not per service
+\begin{itemize}
+    \item Hospitals keep savings if costs are below payment
+    \item Hospitals bear losses if costs exceed payment
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{DRGs: examples}
+
+    {\scriptsize
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllc}
+\hline
+\textbf{Condition / Procedure} & \textbf{DRG Code} & \textbf{Description} & \textbf{Payment (\$)} \\
+\hline
+CABG (with complications) & 231 & Coronary bypass w/ major complications & 40,000--60,000 \\
+CABG (no complications) & 236 & Coronary bypass w/o complications & 25,000--35,000 \\
+Hip replacement & 470 & Major joint replacement w/o complications & 12,000--18,000 \\
+Heart failure & 291 & Heart failure w/ major complications & 10,000--16,000 \\
+Pneumonia & 193 & Simple pneumonia w/ major complications & 8,000--14,000 \\
+Vaginal delivery & 775 & Vaginal delivery w/o complications & 4,000--7,000 \\
+Cesarean section & 766 & C-section w/o complications & 8,000--12,000 \\
+\hline
+\end{tabular}
+\end{table}
+    }
+
+    \vspace{3mm}
+Note: payments much higher than FFS. Why?\\ \only<2>{Includes all services during the stay.}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{DRGs: adjustments across providers}
+
+Baseline: Payment = Base Rate $\times$ DRG Weight
+
+\vspace{0.5em}
+
+Key adjustments:
+\begin{itemize}
+    \item Geographic wage index: it doesn't cost the same evrywhere in the country (local labor costs)
+    \item Teaching hospitals: higher payments for hospitals training residents
+    \item Safety-net hospitals: extra payments for hospitals serving low-income patients
+    \item Other important adjustments:
+    \begin{itemize}
+        \item \textbf{Rural/low-volume hospitals}
+        \item New technology add-on payments: for costly new treatments
+        \item Outlier payments: additional payments for unusually costly cases
+        \item Quality-based adjustments \textit{(more on this in a minute)}
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{From retrospective to prospective payment: what changed?}
+
+    Did hospitals change how they cared for patients after the switch to DRG payments?\\
+    \only<2>{ \newbold{Yes!} Reduced length of stay}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Impact of the switch to DRG payments in 1983}
+
+    \vspace{-5mm}
+
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{./input/CutlerLy2011}
+    \end{center}
+
+    {\tiny Source: Cutler and Ly (2011).}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Impact of the 2008 reform to DRG payments}
+
+    Remember the Gross, Sacarny, Shi, and Silver (2024) paper looking at the 2008 change in DRG payments
+
+    \begin{center}
+        \includegraphics[width=0.45\textwidth]{./input/GSSS2024_fig3a.png}
+        \includegraphics[width=0.45\textwidth]{./input/GSSS2024_fig3c.png}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{DRG payments: a success?}
+
+    The switch from retrospective to prospective payment was a major reform
+    \begin{itemize}
+        \item Better aligned incentives for hospitals to control costs?\\
+        $\implies$ Yes, it seems to have reduced length of stay and costs per case
+    \end{itemize}
+    $\implies$ The ``throughput'' model\\
+    \vspace{5mm}
+    Could it have unintended consequences?
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Incentivizing quality}
+
+    Making sure hospitals do not sacrifice quality of care:
+    \begin{itemize}
+        \item \textbf{``Never events''} (CMS, 2008): no payment for situation that should never occur.
+        \textit{Examples: surgery on the wrong patient, wrong gas on a designated line, patient suicide, wrong blood transfused, amputation of wrong body part, leaving instrument in patient, ...}
+    \end{itemize}
+
+    \vspace{35mm}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Incentivizing quality}
+
+    Making sure hospitals do not sacrifice quality of care:
+    \begin{itemize}
+        \item \textbf{``Never events''} (CMS, 2008): no payment for situation that should never occur.
+        \item Incentives to produce high quality care:
+        \begin{itemize}
+            \item Hospital Reduction Readmission Program (HRRP, part of ACA): penalizes hospitals discharging patients ``too early''\\
+            \begin{itemize}
+                \item How to know it was ``too early'': patients came back within 30 days
+                \item Did many hospitals get penalized? 79\% of hospitals with a penalty representing 0.75 percent of their revenue...
+                \item Did the HRRP set better incentives? The research suggests that yes (Gupta, 2021)
+            \end{itemize}
+            \item Other programs: penalizing hospital-acquired conditions (HACRP), high mortality and low patient safety (HVBPP)
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Incentivizing quality}
+
+    Making sure hospitals do not sacrifice quality of care:
+    \begin{itemize}
+        \item \textbf{``Never events''} (CMS, 2008): no payment for situation that should never occur.
+        \item Incentives to produce high quality care:
+        \begin{itemize}
+            \item Hospital Reduction Readmission Program (HRRP, part of ACA): penalizes hospitals discharging patients ``too early''\\
+            \item Other programs: penalizing hospital-acquired conditions (HACRP), high mortality and low patient safety (HVBPP)
+        \end{itemize}
+    \end{itemize}
+    \vspace{3mm}
+    $\implies$ Move toward \newbold{value-based} payment models\\
+    Can you guess why this is hard to put in place?\\ \only<2>{\textit{Measuring quality is hard + gaming: ``cream-skimming''}}
+
+\end{frame}
+%---------------------------------------------------------------------
+%Would have liked to say a word about non-linearities for LTCH but already a lot of material
+%=====================================================================
+% SECTION 5: Payment reform
+%=====================================================================
+\section{Payment reform}
+%---------------------------------------------------------------------
+\begin{frame}{Newer payment models: going further on prospective payment}
+
+    Fee-for-service (retrospective) to DRG payments (prospective): better alignment of incentives on costs\\
+    
+    \vspace{5mm}
+
+    Does your heart attack case stop when the patient exits the hospital?\\
+    Is the patient able to walk and run after they are discharged from their hip replacement?\\
+    \textit{Why does this matter?}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Newer payment models: going further on prospective payment}
+
+    Going further on prospective payment: moving from paying \textbf{per case} to paying for \textbf{an episode of care}
+    \begin{itemize}
+        \item \newbold{Bundle payment}: single payment for all services related to a treatment or condition, covering multiple providers and settings
+        \item \newbold{Reference pricing}: set a maximum payment for a specific procedure, and patients pay the difference if they choose a more expensive provider
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Bundle payment: an example}
+
+    Coronary artery bypass graft (CABG) surgery:
+    \begin{itemize}
+        \item Under DRG payment:
+        \begin{itemize}
+            \item Hospital gets a fixed payment
+            \item Surgeon, anesthesiologist, rehab, etc. are still fee-for-service
+        \end{itemize}
+
+        \item Under bundle payment:
+        \begin{itemize}
+            \item One payment covers hospital stay, surgeon + anesthesia, rehab and follow-up
+        \end{itemize}
+        $\implies$ Providers must coordinate and share payment
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Bundled payment: the dialysis example}
+
+    Dialysis care:
+    \begin{itemize}
+        \item Medicare pays for 
+        \item How? Fee-for-service basis (per session) + reimbursed separately for each drug
+        \begin{itemize}
+            \item Example: Epogen, injectable drug to treat anemia, used for dialysis patients
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{3mm}
+
+    \textbf{2011}: dialysis is reimbursed under a \textbf{bundle payment} system\\
+    What do you think happened?\\
+    $\implies$ {\color{gray} Eliason, Heebsh, League, McDevitt, and Roberts, 2022}
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Bundled payment: the dialysis example}
+
+    \begin{center}
+        \only<1>{
+            \vspace{-7mm}
+            \includegraphics[width=0.8\textwidth]{./input/Eliasonetal2022_dyalisisbundle.pdf}}
+        \only<2>{\includegraphics[width=0.8\textwidth]{./input/Eliasonetal2022_dyalisisbundle2.pdf}}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Reference pricing: the CalPERS example}
+
+    California Public Employees Retirement System (CalPERS): implemented \newbold{reference pricing} for joint replacement surgery in 2012
+    $\implies$ Reference price: \$30,000 for hip and knee replacements (inpatient price)\\
+    %Remember: if go to more expensive hospital, pays the difference
+    \vspace{3mm}
+
+    What happened? {\color{gray} Zhang, Cowling, and Facer (2017)}
+    \begin{itemize}
+        \item Patients shifted to hospitals below the cap
+        \item Prices at high-cost hospitals decreased...
+        \item ... but some low-cost ones increased it!
+    \end{itemize}
+
+\end{frame}
+% COULD ADD IMAGES FOR NEXT YEARS
+%---------------------------------------------------------------------
+\begin{frame}{Reference pricing: discussion}
+
+    \begin{itemize}
+        \item Promising
+        \item How to choose the reference price?
+        \item Limited scope: what is ``shoppable'' (hip replacement vs. heart attack)
+        \item Quality: how to reward high-quality care
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+% \section{Why we focused on Medicare}
+%---------------------------------------------------------------------
+\begin{frame}{Why we focused on Medicare?}
+
+    We have focused on reimbursements in Medicare. Why?
+    \begin{itemize}
+        \item One of the largest payers in the U.S.
+        \item Pioneer in payment reform: often first to implement new payment models
+        \item Data availability: rich data for research on Medicare payments and outcomes
+    \end{itemize}
+    \vspace{3mm}
+
+    Do private insurers tend to follow Medicare's lead?
+    \begin{itemize}
+        \item For physicians: yes {\color{gray} (Gottlieb and Clemens (2017))}
+        \item For hospitals: prices less well correlated {\color{gray} (Cooper, Craig Gaynor, and Van Reenen (2019))}
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{}
+    \begin{center}
+    \Large \textcolor{maroon}{Wrapping up}
+    \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{To next class}
+\begin{itemize}
+    \item \newbold{TO DO}
+    \begin{enumerate}
+        \item Optional problem set 5 (cost-shifting in hospitals) will be due April 16th by 9:30am.\\
+        \item Optional problem set 6 (data analysis) will be due Thursday April 23rd by 9:30am.\\
+        \item Review this class and past material $\implies$ \textit{questions on it?}
+    \end{enumerate}
+    \vspace{5mm}
+
+    \item Program for next class
+    \begin{itemize}
+        \item Pharmaceuticals 
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%---------------------------------------------------------------------
