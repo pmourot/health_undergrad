@@ -1,0 +1,454 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\usepackage{xcolor}
+\usepackage{etoolbox}  %Supports toggle commands
+\definecolor{darkblue}{RGB}{0,0,139}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs}
+
+%SETTINGS
+\newtoggle{solutions} \togglefalse{solutions}
+
+\begin{document}
+
+\begin{center}
+\textbf{Problem Set 7} \\
+Introduction to Health Economics: EC 387 \\
+Boston University \\
+Spring 2026 \\
+Professor Pauline Mourot
+\end{center}
+
+\vspace{1em}
+
+\noindent \textbf{Exercise 1: TRUE/FALSE/UNCERTAIN}\\
+
+For each of the questions below, please explain your answer.
+The quality of the explanation is an important part of the grade for these problems and
+can also help you earn substantial partial credit.
+In answering each question, 1-3 sentences of explanation should be sufficient.
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 1}\\
+Suppose a drug company purchases the patent for a drug from a small startup.
+The drug is a therapeutic substitute with a drug that the purchasing company already produces
+and has a patent on.
+There are no other therapeutic substitutes beyond these two drugs.
+The firm can increase profits by raising the prices on both drugs.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+TRUE. If the firm increases prices on drug 1,
+demand for drug 2 will increase based on the cross-price elasticity for these two drugs,
+which we know should be positive since they are substitutes.
+So the firm stands to gain by increasing the price of drug 2 as well.
+The monopolist will end up increasing prices on the drugs relative to the world where these drugs are being independently priced.
+The key here is that we are told that there are also no viable alternatives to these drugs on the market
+now or in the near future (since the company holds patents on both drugs).
+If there were other substitutes, the monopolist could not price as above or would risk losing consumers.
+
+}}{}
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 2}\\
+Vertical mergers are much less of a concern for antitrust authorities because the two firms are not direct competitors.
+Therefore, we do not expect vertical mergers to lead to higher prices for consumers.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE/UNCERTAIN. Vertical mergers can lead to efficiency gains but allow for exclusionary practices that can lead to higher prices for consumers.
+The work from Cooper, Craig, Grennan, Martinez, Scott Morton and Swanson (2025) suggests that hospital acquisitions of physician practices lead to higher prices.
+
+}}{}
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 3}\\
+The reporting thresholds to Antitrust authorities for mergers have no impact on the number of mergers.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE. Wollman (2019) shows that lowering the reporting threshold led to more mergers,
+suggesting that having to report to antitrust authorities has an impact on the decision to merge.
+Firms are more likely to want to merge if they do not have to report, especially for horizontal mergers that tend to be more likely to be anti-competitive.
+
+}}{}
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 4}\\
+Non-profit hospitals operate like for-profit hospitals, so much that they seem to be ``for-profit hospitals in disguise''.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE/UNCERTAIN.
+While non-profit hospitals do seem to upcode (Silverman and Skinner, 2004),
+they upcode less than for-profit hospitals.
+Non-profit hospitals also seem to be more likely to provide charity care than for-profit hospitals (Garthwaite, Gross, and Notowidigdo, 2018).
+}}{}
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 5}\\
+The fee-for-service system could incentivize healthcare providers to provide ``too much'' care,
+but there is no evidence for this empirically.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE.
+We saw several research papers showing that healthcare providers respond to financial incentives in the fee-for-service system by providing ``more'' of certain types of care or drugs than when the reimbursement is lower.
+This is the example of C-section rates for physician versus non-physicians in Johnson and Rehavi (2016)
+or the chemotherapy drug Paclitaxel case study from Jacobson, Earle, Price, and Newhouse (2010).
+}}{}
+
+\vspace{7mm}
+
+
+\noindent \textbf{Exercise 2: Drug pricing with and without consumer heterogeneity}\\
+
+Suppose a new experimental drug has been developed to treat a chronic disease.
+The experimental drug is not covered by any insurance, and so individuals must pay entirely out of pocket for the drug.
+
+\vspace{3mm}
+
+Individuals with the disease have the following demand curve for the drug:
+\begin{align*}
+Q &= 0 \quad \text{if } P > 270 \\
+Q &= 54 - 0.2\,P \quad \text{if } 10 < P < 270 \\
+Q &= 52 \quad \text{if } P < 10
+\end{align*}
+
+That is, the demand curve is a piecewise linear demand curve with a maximum quantity demanded of $Q = 52$.
+
+\vspace{3mm}
+
+The downward sloping part of the demand curve comes from the fact that the drug is partially effective
+even if taken infrequently,
+and since it is very expensive individuals will not necessarily take the full recommended dose of $Q = 52$.
+
+\vspace{3mm}
+
+The company spent \$6{,}000{,}000 developing the drug,
+and the drug is also fairly expensive to produce, with a constant marginal cost per unit of \$14.
+
+\vspace{7mm}
+
+\textbf{Part I -- Fixed price per unit; no heterogeneity in consumer demand}
+
+\vspace{3mm}
+
+The monopolist drug company with the patent on the drug is selling to 10{,}000 consumers with disease
+who each have the same demand curve for the drug described above.
+
+\vspace{3mm}
+
+Suppose that the monopolist can only set the price per unit
+and is not allowed to engage in any price discrimination.
+
+\vspace{3mm}
+
+\textbf{(a).} What is the optimal profit-maximizing price for the monopolist? What is the total profit at this price?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+In order to calculate the profit-maximizing price, we need to first calculate the marginal revenue function.
+Before we do this, we have to invert the demand curve so that we have a function $P(Q)$ rather than what we're given, which is $Q(P)$.
+So we have:
+\[
+Q = 54 - 0.2\,P \;\Longrightarrow\; 0.2\,P = 54 - Q \;\Longrightarrow\; P(Q) = 270 - 5Q.
+\]
+
+Plugging this into our function for revenue:
+\[
+R(Q) = P(Q)\,Q = (270 - 5Q)\,Q \quad \text{if } 0 \leq Q \leq 52.
+\]
+
+Then marginal revenue is:
+\[
+MR(Q) = 270 - 10Q.
+\]
+
+We are given a constant marginal cost per unit of 14. So then setting $MR = MC$, we have that the optimizing quantity is:
+\[
+270 - 10Q = 14 \;\Longrightarrow\; 256 = 10Q \;\Longrightarrow\; Q = 25.6.
+\]
+
+We will round down our $Q^*$ to 25 since we have to work with whole units.
+Then, using the inverse demand curve, we get that the price is
+$P(Q) = 270 - 5(25) = \$145 = P^*$.
+Note that this is the optimal quantity for one consumer,
+and since all consumers have the same demand curve, they will all be buying this quantity of the drug.
+
+\vspace{3mm}
+
+Profit at this price is revenue minus marginal costs minus fixed cost:
+\[
+\underbrace{145 \cdot 25 \cdot 10{,}000}_{\text{Revenue}}
+- \underbrace{14 \cdot 25 \cdot 10{,}000}_{\text{Total Variable Cost}}
+- \underbrace{6{,}000{,}000}_{\text{Fixed cost}}
+= \$26{,}750{,}000.
+\]
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(b).} Suppose the federal government passes a retroactive R\&D subsidy that pays the drug company 20\%
+of its drug development costs.
+How does this change the price for consumers? How does it change profits for the firm?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The optimal price and quantity for consumers does not change because these are set according to marginal costs,
+which are unaffected by the subsidy.
+However, firm profits will increase since we can now factor in the subsidy:
+\[
+\underbrace{145 \cdot 25 \cdot 10{,}000}_{\text{Revenue}}
+- \underbrace{14 \cdot 25 \cdot 10{,}000}_{\text{Total Variable Cost}}
+- \underbrace{6{,}000{,}000}_{\text{Fixed cost}} \cdot \underbrace{(1 - 0.2)}_{\text{Subsidy}}
+= \$27{,}950{,}000.
+\]
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(c).} Now suppose the firm can choose to invest in a new production technology
+to reduce the cost of manufacturing the drug.
+This new production technology has a fixed cost of \$3{,}600{,}000 and reduces the firm's constant marginal cost to \$4 (from \$14).
+Does the firm decide to invest in the new production technology?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The new production technology will change things in the following way.
+Recalculating the optimal profit-maximizing $P$ and $Q$, we get:
+\[
+270 - 10Q = 4 \;\Longrightarrow\; 266 = 10Q \;\Longrightarrow\; Q^* = 26,
+\]
+\[
+P^* = 270 - 5(26) = \$140.
+\]
+
+The total profits for the firm (assuming the subsidy from part (b) no longer applies) now add up revenue
+and subtract marginal costs, fixed development cost, and fixed production technology cost:
+\[
+\underbrace{140 \cdot 26 \cdot 10{,}000}_{\text{Revenue}}
+- \underbrace{4 \cdot 26 \cdot 10{,}000}_{\text{Total Variable Cost}}
+- \underbrace{6{,}000{,}000}_{\text{Development Cost}}
+- \underbrace{3{,}600{,}000}_{\text{New tech cost}}
+= \$25{,}760{,}000.
+\]
+
+Profits are higher in part (a) without the production technology,
+so the firm would choose not to invest.
+
+\vspace{3mm}
+
+In the case with a government subsidy on development,
+the profit would be similarly higher without investing in the new technology, so firms will still not invest.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(d).} In the previous part, what if the federal government paid for half of the new investment through an R\&D subsidy,
+which the firm could only receive if it made the new investment
+(i.e., the R\&D subsidy would reduce the effective fixed cost of the new production technology investment to \$1{,}800{,}000)?
+Would the firm decide to invest in the new production technology?
+If the firm decides to invest in the new technology,
+calculate the change in consumer surplus and firm profits and compare this to the cost of the subsidy to the government.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The optimizing price and quantity remain the same as in part (c). But now the firm's profits would be:
+\[
+\underbrace{140 \cdot 26 \cdot 10{,}000}_{\text{Revenue}}
+- \underbrace{4 \cdot 26 \cdot 10{,}000}_{\text{Total Variable Cost}}
+- \underbrace{6{,}000{,}000}_{\text{Development Cost}}
+- \underbrace{3{,}600{,}000 \cdot 0.5}_{\text{Subsidized New tech cost}}
+= \$27{,}560{,}000.
+\]
+
+This is higher than the profits calculated in part (a), so the firm will want to invest in this technology.
+
+\vspace{3mm}
+
+Consumer surplus can be calculated as the area of the triangle under the demand curve and above the $P^*$ threshold.
+This gives us $(1/2)(Q^*)(270 - P^*)(10{,}000)$,
+which we can then calculate in the worlds with and without a new tech subsidy.
+
+\vspace{3mm}
+
+Without the subsidy (part a): $CS = (1/2)(25)(270 - 145)(10{,}000) = \$15{,}625{,}000$.
+
+\vspace{2mm}
+
+With the subsidy: $CS = (1/2)(26)(270 - 140)(10{,}000) = \$16{,}900{,}000$.
+
+\vspace{3mm}
+
+So consumer surplus increases by \$1{,}275{,}000, which is less than the subsidy amount of \$1{,}800{,}000.
+The subsidy costs a bit more to the government than it gives to consumers.
+However, note that the firm's profits also increase, so total surplus (firm + consumers) is greater than the amount of the subsidy.
+If the government cares for both consumers and firms, then the subsidy makes sense.
+
+}}{}
+
+\vspace{7mm}
+
+\textbf{Part II -- Netflix pricing without consumer heterogeneity}
+
+\vspace{3mm}
+
+Now assume that the company can offer the consumer the following pricing options,
+and we are back to a constant marginal cost per unit of \$14 as in parts (a) and (b) above.
+
+\vspace{3mm}
+
+\textbf{[Option A]} Purchase as many units throughout the year as the consumer would like at a price of \$$X$.
+
+\vspace{2mm}
+
+\textbf{[Option B]} Pay a one-time fee of \$$Z$, and then the consumer can get as many units throughout the year as they want at a reduced price of \$$Y$.
+
+\vspace{3mm}
+
+Assume that the consumers consider the two options and choose the best option for them,
+making a fully knowledgeable and rational decision based on their understanding of their own demand of the drug.
+
+\vspace{3mm}
+
+\textbf{(e).} Does the monopolist offer both options, or does the monopolist just choose one option?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+Assuming there's just one type of consumer, the monopolist would only offer one type of plan.
+The monopolist would actually prefer to offer the second plan (Option B)
+because it will allow them to capture consumer surplus.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(f).} What is the monopolist's optimal profit-maximizing choices of \$$X$, \$$Y$, and \$$Z$ given the setup above?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+\textbf{Plan A:} Let's calculate the point at which $MR = MC$.
+Since the demand curve is as before, this gives us $270 - 10Q = 14$,
+which results in the answer being the same as in part (a) of this question:
+\[
+Q^* = 25 \quad \text{and} \quad X = P^* = \$145.
+\]
+
+\vspace{3mm}
+
+\textbf{Plan B:} Here, the monopolist will choose to set the reduced price per unit equal to marginal cost ($Y = \$14$)
+because they would operate at a loss below that.
+Given this price, a consumer would demand $54 - 0.2(14) = 51.2$, which gives us 51 units demanded.
+Now, the monopolist can capture all of consumer surplus by setting $Z$ equal to the amount of consumer surplus
+(i.e.\ how much more willing to pay they were than the marginal cost).
+Consumer surplus here for an individual consumer is
+\[
+Z = (1/2)(51)(270 - 14) = \$6{,}528.
+\]
+
+\vspace{3mm}
+
+Profits under this plan are equal to
+\[
+6{,}528 \cdot 10{,}000 + (14 - 14) \cdot 51 \cdot 10{,}000 - 6{,}000{,}000 = \$59{,}280{,}000,
+\]
+which are much larger than the profits in part (a),
+which is why the monopolist will prefer to offer only Plan B.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(g).} In a pure ``Netflix pricing model'' there is a subscription fee but no additional costs after that
+(i.e., \$$Z > 0$, but \$$Y = 0$).
+Is that the optimal solution for the monopolist in this case?
+Why or why not? Explain intuitively in a couple of sentences.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+This is not the optimal strategy for the monopolist because there is still a nonzero marginal cost per unit produced of the drug,
+whereas something like Netflix has a marginal cost of 0.
+The monopolist does not have any incentive to price below $MC$
+(otherwise, he would make losses compared to the case from the previous question).
+You can calculate profits with $Y = 0$ and $Z$ equal to the new consumer surplus to convince yourself that profits would be lower.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(h).} In parts (e)--(g), you were told to assume that consumers make rational choices.
+Using your own thoughts, opinions, and intuitions,
+explain why in reality consumers might express a demand for Option B that's ``too high'' relative to their true demand.
+Additionally, explain why consumers might express a demand for Option B that's ``too low'' relative to their true demand.
+Feel free to be creative, and please limit each explanation to a few sentences.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+A consumer buying Option B may be incentivized to buy beyond $Q = 52$
+since the per-unit cost they are paying is low -- this is moral hazard.
+There could also be some sort of sunk cost fallacy where the consumer feels that they have already spent the fixed cost,
+so they should ``make the most'' of their subscription and purchase more units.
+
+\vspace{3mm}
+
+Conversely, some consumers could be less willing to buy Option B if, for example,
+the consumer does not usually comply with the full prescription
+(so that their consumer surplus would be lower than the fee).
+Consumers could also have a ``distaste'' for an upfront high fee if they are not perfectly rational.
+
+}}{}
+
+\end{document}

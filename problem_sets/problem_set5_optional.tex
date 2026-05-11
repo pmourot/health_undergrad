@@ -1,0 +1,563 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\usepackage{xcolor}
+\usepackage{etoolbox}  %Supports toggle commands
+\definecolor{darkblue}{RGB}{0,0,139}
+\usepackage{graphicx}
+\usepackage{placeins}
+
+%SETTINGS
+\newtoggle{solutions} \togglefalse{solutions}
+
+\begin{document}
+
+\begin{center}
+\textbf{Optional Problem Set 5} \\
+Introduction to Health Economics: EC 387 \\
+Boston University \\
+Spring 2026 \\
+Professor Pauline Mourot
+\end{center}
+
+\vspace{1em}
+
+\noindent \textbf{Medicaid Reimbursement and Cost-Shifting}: This is exercise contains two parts with 7 questions in total.
+It looks like there are a lot of questions, but this is because you are being guided step by step.\\
+
+\medskip
+
+Suppose a hospital has a flexible capacity to serve Medicaid patients and privately-insured patients. Specifically, the hospital has no fixed costs or sunk costs, constant marginal costs for treating Medicaid patients of \$2,000, and constant marginal costs for treating privately-insured patients of \$2,000 (i.e., marginal costs are same for both types of patients).
+
+\medskip
+
+The hospital's demand curve for privately-insured patients is given by $P = 8{,}000 - Q$, where $P$ is the rate that the hospital chooses to set for privately-insured patients, and at that price the total quantity of privately-insured patients who choose to visit the hospital is given by the demand curve above.
+
+\bigskip
+
+\noindent \textbf{PART I}
+
+\vspace{5mm}
+
+\noindent \textbf{1.} Assume that Medicaid chooses to reimburse the hospital at a rate of \$2,500 per patient, and there are up to 1,500 potential Medicaid patients who could visit the hospital if admitted.
+Assume the hospital can choose its mix of patients.
+We want to know how many privately insured patients the hospital will serve, how many Medicaid patients the hospital will serve, and what price the hospital will set for privately-insured patients.
+
+\vspace{5mm}
+
+\noindent \textbf{a.} Does the cost of serving patients depend on the type of patient (Medicaid or privately insured)? What does that imply about the hospital's choice of how many patients to serve in each category? 
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+The cost of serving patients does not depend on the type of patient: it amounts to \$2,000 per patient for both Medicaid and privately insured patients.
+This implies that the hospital will choose to serve patients in each category independently of each other, since the cost of serving one type of patient does not affect the cost of serving the other type of patient.
+
+}}{}
+
+\vspace{3mm}
+
+% How many Medicaid patients does the hospital choose to admit?
+% What price does the hospital choose to set for privately-insured patients?
+% How many privately-insured patients are served at that price?
+
+
+\noindent \textbf{b.} The hospital will choose how many of each type of patient to serve \textit{separately}.
+Let's first focus on the privately insured patients.
+How many privately insured patients does the hospital choose to admit?
+What price does the hospital choose to set for privately-insured patients?
+What is the profit from serving privately-insured patients?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+We proceed as usual for a monopolist.
+Use the optimality condition of the monopolist:
+\begin{equation*}
+MR(Q^*) = MC(Q^*)
+\end{equation*}
+
+To obtain the $MR$ curve, first get the total revenue curve:
+\begin{equation*}
+R(Q) = P(Q) \cdot Q = 8{,}000 \cdot Q - Q^2
+\end{equation*}
+and obtain the marginal revenue curve such that
+\begin{equation*}
+MR(Q) = \frac{\partial R(Q)}{\partial Q} = 8{,}000 - 2Q
+\end{equation*}
+
+Then you can solve for the optimal quantity $Q^*$ which is the solution to
+\begin{align*}
+MR(Q^*) &= MC(Q^*) \\
+8{,}000 - 2 \cdot Q^* &= 2{,}000 \\
+Q^* &= 3{,}000
+\end{align*}
+You can then obtain the optimal monopoly price as
+\begin{align*}
+P^* = P(Q^*) = 8{,}000 - 3{,}000 = 5{,}000
+\end{align*}
+
+Therefore, the monopolist will serve 3,000 privately insured patients at the price of \$5,000.
+
+The monopolist will make a profit on privately insured patients of
+\begin{align*}
+\pi_{\text{private}} &= P^* \cdot Q^* - 2{,}000 \cdot Q^* \\
+&= 5{,}000 \times 3{,}000 - 2{,}000 \times 3{,}000 \\
+&= \$9{,}000{,}000
+\end{align*}
+
+}}{}
+
+
+\vspace{3mm}
+\noindent \textbf{c.} Carefully create a figure in the $(Q,P)$ space to show the optimal choice of the monopolist, including the demand curve, the marginal revenue curve, and the marginal cost curve.
+Highlight the monopolist's optimal price and quantity for privately-insured patients, and the area representing the profit from serving privately-insured patients.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partb_private.png}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{3mm}
+\noindent \textbf{d.} Now, let's turn to Medicaid patients.
+How many Medicaid patients does the hospital choose to admit in this case?
+What is the profit from serving Medicaid patients?
+Graph it on a separate graph also in the $(Q,P)$ space, and highlight the area representing the profit from serving Medicaid patients.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+Now, let's turn to Medicaid patients. The price is fixed at $P_G = \$2{,}500$. The marginal cost is constant at \$2,000. Since the hospital does not have fixed capacities (he can serve as many patients as needed as long as the price is above the marginal cost) and since the price offered by the government is higher than the marginal cost, the monopolist will serve all 1,500 Medicaid patients at \$2,500 per patient.
+
+The monopolist will make a profit on Medicaid patients of
+\begin{align*}
+\pi_{\text{Medicaid}} &= P_G \cdot 1{,}500 - 2{,}000 \cdot 1{,}500 \\
+&= \$750{,}000
+\end{align*}
+
+Profits would look like this:
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{material_PS5/PS5_partb_medicaid.png}
+\end{figure}
+}}{}
+
+\vspace{3mm}
+\noindent \textbf{e.} We want to graph the two markets together on the same graph.
+How would you proceed?
+Make sure to include all the information from the previous two graphs.
+Highlight the area representing the total profit of the hospital on both markets.\\
+\textit{Hint: just combine the two separate graphs above, with the difference that
+the total number of patients served on the x-axis will be the sum of privately insured and Medicaid patients.}
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+On the same graph:
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partb_combined.png}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{7mm}
+\noindent \textbf{2.} Now suppose Medicaid reduces its reimbursement rate to \$2,200.
+
+\vspace{3mm}
+
+\noindent \textbf{a.} Will the hospital change its decision on how many privately insured patients to serve?
+Will it change the price for privately insured patients?
+Explain intuitively in 1-3 sentences.
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+Since the two markets are independent, the monopolist will keep serving the privately insured consumers as in the previous question,
+i.e.\ at price $P^*=\$5{,}000$ and serve $Q^*=3{,}000$ privately insured patients.
+Nothing changes on the privately insured market.
+
+
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{b.} How many Medicaid patients does the hospital choose to admit in this case?
+What are the hospital's profits from serving Medicaid patients in this case,
+and how does it compare to before?
+Graph the new equilibrium on a separate graph in the $(Q,P)$ space including both privately insured and Medicaid markets.
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+For the Medicaid market, since the price offered by the government is still higher than the marginal cost, the monopolist will continue serving all Medicaid patients but at the lower price of \$2,200.
+The monopolist will make lower profits on the Medicaid market:
+\begin{align*}
+\pi_{\text{Medicaid}} &= P_G^{\text{NEW}} \cdot 1{,}500 - 2{,}000 \cdot 1{,}500 \\
+&= \$300{,}000
+\end{align*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partc_combined.png}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+
+\vspace{7mm}
+\noindent \textbf{3.} The ``cost-shifting hypothesis'' refers to the idea that decreases in Medicaid reimbursements lead to increases in prices for privately-insured patients.
+Does that happen in this case? Why or why not? Explain intuitively in 1-3 sentences.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+Here, the decrease in Medicaid payment does not have an impact on the privately insured market.
+As noted in question 1.a), the marginal cost is independent of the type of patient served, so the two markets behave independently.
+What is crucial here is that the hospital does not have fixed capacity because the marginal cost is constant and above the Medicaid reimbursement rate.
+There is no need to arbitrate between Medicaid and privately insured patients.
+
+}}{}
+
+
+\vspace{7mm}
+
+\noindent \textbf{PART II}
+
+\vspace{5mm
+}
+For the remainder of this problem, assume that the hospital no longer faces constant marginal costs for each type of patient.
+Instead, assume that hospital costs are given by the following total cost function: $TC(Q) = 500 \cdot Q + 0.25 \cdot Q^2$,
+where $Q$ is the total number of patients admitted to the hospital (i.e., total sum of Medicaid patients plus privately-insured patients).
+Note that this cost function implicitly assumes that the patient mix does not affect total hospital costs;
+rather, total costs are instead just based on the total number of patients served by the hospital.
+Adding a Medicaid patient and subtracting a privately-insured patient keeps total costs the same.
+
+\vspace{3mm}
+
+We are now back to a world where the government reimburses the hospital at a rate of \$2,500 per patient for Medicaid patients.
+
+\bigskip
+
+
+\noindent \textbf{4.} We want to know the hospital's choice of mix of patients in this new setting.
+
+\vspace{5mm}
+
+\noindent \textbf{a.} Derive the marginal cost curve.
+Is the cost of treating each patient the same now? 
+Is the marginal cost decreasing or increasing in the number of patients admitted?
+Explain intuitively in 1-3 sentences why a hospital's marginal cost curve might be increasing or decreasing in reality.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+You can obtain the marginal cost curve by derivating the total cost (TC) curve such that:
+\begin{equation*}
+MC(Q) = \frac{\partial\, TC(Q)}{\partial Q} = 500 + 2 \times 0.25 \times Q = 500 + 0.5 \cdot Q
+\end{equation*}
+
+From this equation, you can conclude that the marginal cost curve is increasing in the number of patients admitted.
+
+An increasing marginal cost curve can be rationalized if treating more patients necessitates more variable costs,
+such as extra sanitary precautions and cleaning needs due to a fuller hospital, higher costs due to the coordination between the physicians, nurses, and personnel to care for the patients, etc.
+However, the marginal cost could also be decreasing if treating more patients make physicians more efficient (learning by doing) and/or if hiring more physicians allows for knowledge spillovers that make them more efficient and productive.
+You could also think of hospital costs that are ``semi-fixed'' like real estate property, medical devices such as MRIs, etc.
+They are ``semi-fixed'' because they still depend on the number of patients treated (e.g.\ the hospital needs one MRI for $x$ patients, 2 MRIs for $2 \times x$ patients, etc.).
+In that case, the marginal cost of the second patient will be lower than the first, because the MRI has already been acquired.
+}}{}
+
+\vspace{3mm}
+
+\noindent \textbf{b.} What do your findings about the new marginal cost curve imply about the maximum number of patients that the hospital will admit (give intuition, not an exact number here)?
+Does this also imply that the hospital will have to make a trade-off between treating privately insured patients and Medicaid patients? Why or why not?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+We can see that the cost of treating each patient is not the same anymore, since the marginal cost depends on the total number of patients admitted.
+The marginal cost is increasing in the number of patients admitted, which means that the more patients the hospital admits, the higher the cost of admitting an additional patient.
+Because the marginal cost is increasing in the number of patients admitted, there is now a maximal quantity that the monopolist will be willing to serve:
+beyond this maximal quantity, the monopolist would make negative profits on each additional patient admitted, and he/she will not be willing to admit them.
+This means that the monopolist will probably have to arbitrate between treating privately insured patients or Medicaid patients,
+so the two markets (Medicaid vs privately insured) are not independent anymore.
+
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{c.} In a new graph in the $(Q,P)$ space, draw the demand curve, the marginal revenue curve, and the new marginal cost curve for the hospital.
+Also add the reimbursement rate for Medicaid patients on the graph at \$2,500.
+If the two markets were independent, show on the graph the optimal price and quantity for privately insured patients.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+This corresponds to the graph below, and the optimal price and quantity for privately insured patients if the two markets were independent are denoted by $P^*$ and $Q^*$ respectively.
+The optimal quantity is at the intersection of the $MR$ curve and the $MC$ curve, and the optimal price is obtained by plugging the optimal quantity into the demand curve.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partf_steps.png}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{d.} What is the marginal revenue for Medicaid patients?
+At what point on the graph would the marginal revenue for privately insured patients be equal to the marginal revenue for Medicaid patients?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+The marginal revenue for Medicaid patients is equal to the reimbursement rate, which is \$2,500.
+On the graph,
+the marginal revenue for privately insured patients is equal to the marginal revenue for Medicaid patients at the point where the $MR$ curve intersects the horizontal line corresponding to the Medicaid reimbursement rate of \$2,500.
+This point is highlighted on the graph below as $Q^{**}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partf_MRprime.png}
+\end{figure}
+
+}}{}
+
+\vspace{3mm}
+
+
+
+\noindent \textbf{e.} Look at quantities corresponding to points on the marginal revenue curve for privately insured patients
+that are after the intersection with the Medicaid reimbursement rate.
+For these quantities, would the hospital prefer to serve privately insured patients or Medicaid patients? Why?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+For quantities higher than $Q^{**}$, the marginal revenue for privately insured patients is lower than the marginal revenue for Medicaid patients.
+This means that for these quantities, the hospital would prefer to serve Medicaid patients rather than privately insured patients,
+because the hospital would make higher profits on Medicaid patients than on these specific privately insured patients.
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{f.} From your answer to the last question (e.),
+how many privately insured patients will the hospital serve?
+At what price?\\
+\textit{Hint: the hospital will serve privately insured patients up to the point where the marginal revenue for privately insured patients is equal to the marginal revenue for Medicaid patients.}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+Equalize the marginal revenue for privately insured patients and the marginal revenue for Medicaid patients to obtain the optimal quantity of privately insured patients served by the hospital:
+\begin{align*}
+MR(Q^{**}) &= P_G \\
+8{,}000 - 2 \cdot Q^{**} &= 2{,}500 \\
+Q^{**} &= 2{,}750
+\end{align*}
+
+To get the privately insured price, plug the optimal quantity of privately insured patients into the demand curve:
+\begin{align*}
+P^{**} &= P(Q^{**}) \\
+&= 8{,}000 - 2{,}750 \\
+&= 5{,}250
+\end{align*}
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{g.} How many Medicaid patients will the hospital serve?\\
+\textit{Hint: the hospital will serve Medicaid patients until the marginal revenue for Medicaid patients is equal to the marginal cost.}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+Look at the graph: the hospital will serve Medicaid patients until the marginal cost curve intersects the horizontal line corresponding to the Medicaid reimbursement rate of \$2,500.
+To obtain the optimal quantity of Medicaid patients served by the hospital, you can set $MC(Q)=2{,}500$ which will give you $Q^{MAX}=4{,}000$.
+This means that the hospital will serve 4,000 patients in total, which includes both privately insured and Medicaid patients.
+Since the hospital serves 2,750 privately insured patients, it will serve $4{,}000-2{,}750=1{,}250$ Medicaid patients.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partf_MRprime.png}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{h.} Compared to question 1., does the hospital serve more or less privately insured patients with the new cost structure?
+More or less Medicaid patients?
+Why?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+It serves less privately insured patients and less Medicaid patients than in question 1.
+This is because. the hospital's marginal cost is increasing in the number of patients admitted, so the hospital has to make a trade-off between serving privately insured patients and Medicaid patients.
+}}{}
+
+
+\vspace{7mm}
+\noindent \textbf{5.} Now assume that the Medicaid reimbursement rate is reduced to \$2,200.
+
+\vspace{5mm}
+
+
+\noindent \textbf{a.} How many privately insured patients will the hospital serve and at what price now?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+Follow the same logic, but with a downward translation of the government reimbursement rate: this shifts the $MR'$ curve downward.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{material_PS5/PS5_partg_graph.png}
+\end{figure}
+
+\FloatBarrier
+
+The monopolist will now serve $Q^{***}=2{,}900$ privately insured patients, which can be obtained as the intersection of the $MR$ curve and the new Medicaid reimbursement: $MR(Q^{***})=2{,}200$.
+To serve more privately insured patients, he/she will have to lower its price to $P^{***} = \$5{,}100$.
+
+}}{}
+
+\vspace{3mm}
+
+
+\noindent \textbf{b.} How many total patients will it serve? How many Medicaid patients?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+The maximal quantity served will be such that $MC(Q)=2{,}200$ which will give you $Q^{MAX'}=3{,}400$.
+The hospital will serve 3,400 patients in total, which includes both privately insured and Medicaid patients.
+Since the hospital serves 2,900 privately insured patients, it will serve $3{,}400-2{,}900=500$ Medicaid patients.
+
+}}{}
+
+\vspace{3mm}
+
+\noindent \textbf{c.} Comparing to question 4., does the hospital serve more or less patients overall with the decrease in Medicaid reimbursement?
+More or less privately insured patients?
+More or less Medicaid patients?
+Why?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+With lower Medicaid reimbursement, the hospital serves less patients overall, less Medicaid patients, but more privately insured patients.
+This is because the decrease in Medicaid reimbursement makes the hospital less willing to serve Medicaid patients, so it serves more privately insured patients instead, but at a lower price.
+}}{}
+
+
+\vspace{7mm}
+\noindent \textbf{6.} Finally, evaluate the ``cost-shifting hypothesis'' in this case.
+Does the hospital increase prices for privately-insured patients in response to decrease in reimbursement rate from Medicaid? Why or why not?
+Is the answer different from question 3. above? Why or why not?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+The cost shifting hypothesis assumes that a decrease in Medicare reimbursement will be passed through to privately insured patients who would pay a higher price.
+In the example of question 6, we find exactly the reverse.
+More privately insured patients are served at a lower price with the decrease in Medicaid reimbursement.
+Medicaid patients face the downside of this decrease in reimbursement as less of them will be admitted.
+
+As we have seen, this is due to the increasing marginal cost and the fact that costs to admit patients are interdependent in the two markets.
+If costs are independent, and if marginal costs are constant, privately insured patients were unaffected.
+
+}}{}
+
+
+\vspace{7mm}
+\noindent \textbf{7.} Based on the results in this problem set and your own thoughts and opinions, assess the cost-shifting hypothesis as a realistic explanation of hospital behavior.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+While the example below simplifies greatly reality,
+it shows how the cost-shifting hypothesis may not hold.
+You could assess the assumptions made in this exercise compared to reality and evaluate what you think could be most likely.
+
+We could relate this issue to the class discussion about the pass-through for uncompensated care costs.
+While one could argue the cost of uncompensated care (care for the uninsured that remains unpaid) will be passed on entirely to privately insured consumers,
+the work of Garthwaite, Gross, Notowidigdo (2018) shows that hospitals bear most of this cost.
+This is because to be able to pass through the increased costs to consumers,
+hospitals would need to do so through the intermediary of health insurers for whom hospitals compete to be included in their networks and with whom they negotiate on privately insured prices.
+The ability of hospitals to pass its decrease in revenue to privately insured consumers is much more reduced when taking the entire market dynamics into account.
+A similar conclusion can be drawn from the cost-shifting hypothesis here.
+Once one considers that to increase the quantity served to privately insured patients, even a monopolist offering a unique price would need to decrease its price to do so, the cost-shifting hypothesis does not hold anymore.
+
+}}{}
+
+
+\end{document}
