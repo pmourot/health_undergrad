@@ -19,3 +19,6 @@ week*/**/*.pdf
 *.RData
 *.json
 .Rapp.history
+# optional problem set 1 (Anderson, Dobkin and Gross replication): prepared, never assigned; kept on disk only
+problem_sets/optional_problem_set1.tex
+problem_sets/material_optionalpset1/
