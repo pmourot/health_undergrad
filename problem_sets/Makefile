@@ -1,8 +1,8 @@
 
 all: TFU_bank.pdf problem_set1_solutions.pdf problem_set1.pdf problem_set2_solutions.pdf problem_set2.pdf \
 	midterm1_solutions.pdf midterm1.pdf midterm2_solution.pdf midterm2.pdf problem_set3_solutions.pdf problem_set3.pdf problem_set4_solutions.pdf problem_set4.pdf \
-	problem_set5_optional.pdf problem_set5_optional_solutions.pdf problem_set6_optional.pdf problem_set6_optional_solutions.pdf \
-	problem_set7.pdf problem_set7_solutions.pdf \
+	problem_set5_optional.pdf problem_set5_optional_solutions.pdf problem_set7_optional.pdf problem_set7_optional_solutions.pdf \
+	problem_set6.pdf problem_set6_solutions.pdf \
 	final.pdf final_solutions.pdf
 
 #TFU bank of questions with solutions
@@ -115,8 +115,8 @@ problem_set5_optional_solutions.pdf: problem_set5_optional_solutions.tex
 	rm -f $(addprefix $(basename $<),.snm .nav)
 	rm -f $(addprefix $(basename $<),.blg .bbl)
 
-#PS6 (optional)
-problem_set6_optional.pdf: problem_set6_optional.tex
+#PS7 (optional)
+problem_set7_optional.pdf: problem_set7_optional.tex
 	pdflatex $<
 	pdflatex $<
 	pdflatex $<
@@ -124,10 +124,10 @@ problem_set6_optional.pdf: problem_set6_optional.tex
 	rm -f $(addprefix $(basename $<),.snm .nav)
 	rm -f $(addprefix $(basename $<),.blg .bbl)
 
-problem_set6_optional_solutions.tex: problem_set6_optional.tex
+problem_set7_optional_solutions.tex: problem_set7_optional.tex
 	cat $< | sed 's/togglefalse{solutions}/toggletrue{solutions}/' > $@
 
-problem_set6_optional_solutions.pdf: problem_set6_optional_solutions.tex
+problem_set7_optional_solutions.pdf: problem_set7_optional_solutions.tex
 	pdflatex $<
 	pdflatex $<
 	pdflatex $<
@@ -135,8 +135,8 @@ problem_set6_optional_solutions.pdf: problem_set6_optional_solutions.tex
 	rm -f $(addprefix $(basename $<),.snm .nav)
 	rm -f $(addprefix $(basename $<),.blg .bbl)
 
-#PS7
-problem_set7.pdf: problem_set7.tex
+#PS6
+problem_set6.pdf: problem_set6.tex
 	pdflatex $<
 	pdflatex $<
 	pdflatex $<
@@ -144,10 +144,10 @@ problem_set7.pdf: problem_set7.tex
 	rm -f $(addprefix $(basename $<),.snm .nav)
 	rm -f $(addprefix $(basename $<),.blg .bbl)
 
-problem_set7_solutions.tex: problem_set7.tex
+problem_set6_solutions.tex: problem_set6.tex
 	cat $< | sed 's/togglefalse{solutions}/toggletrue{solutions}/' > $@
 
-problem_set7_solutions.pdf: problem_set7_solutions.tex
+problem_set6_solutions.pdf: problem_set6_solutions.tex
 	pdflatex $<
 	pdflatex $<
 	pdflatex $<

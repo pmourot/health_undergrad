@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-root = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS6"
+root = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS7"
 out  = os.path.join(root,"New_Claude_solution")
 os.makedirs(out, exist_ok=True)
 

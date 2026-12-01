@@ -1,6 +1,6 @@
 """
 Helper script (Python) to compute actual numbers the solutions write-up needs.
-The deliverable solution is the R script 'problem_set6_optional_solutions.R' in
+The deliverable solution is the R script 'problem_set7_optional_solutions.R' in
 this same folder. This Python script is used only to verify the numeric results
 because R is not installed in the Cowork sandbox.
 """
@@ -9,8 +9,8 @@ import numpy as np
 import statsmodels.api as sm
 import os, json
 
-root = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS6"
-out = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS6/New_Claude_solution"
+root = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS7"
+out = "/sessions/eager-funny-johnson/mnt/problem_sets/material_PS7/New_Claude_solution"
 
 # ---- 1. Load CMS PUF ------------------------------------------------------
 usecols = ["Rndrng_NPI","Rndrng_Prvdr_Ent_Cd","Rndrng_Prvdr_Zip5",

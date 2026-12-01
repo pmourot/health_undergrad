@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# Optional Problem Set 6 -- Solutions (R)
+# Optional Problem Set 7 -- Solutions (R)
 # Introduction to Health Economics: EC 387 -- Spring 2026
 # Professor Pauline Mourot
 #
