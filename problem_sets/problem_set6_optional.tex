@@ -1,0 +1,566 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[normalem]{ulem}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!70!black]{hyperref}
+%\renewcommand{\href}[2]{\uline{\textcolor{blue!70!black}{#2}}}\setlength{\parindent}{0pt}
+\usepackage{xcolor}
+\usepackage{etoolbox}  %Supports toggle commands
+\definecolor{darkblue}{RGB}{0,0,139}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs}
+
+%SETTINGS
+\newtoggle{solutions} \togglefalse{solutions}
+
+\begin{document}
+
+\begin{center}
+\textbf{Optional Problem Set 6} \\
+Introduction to Health Economics: EC 387 \\
+Boston University \\
+Spring 2026 \\
+Professor Pauline Mourot
+\end{center}
+
+\vspace{1em}
+
+This exercise walks you through some data cleaning tasks using public use data from CMS.
+Your goal is to create some graphs illustrating the difference in the availability of different physician specialties across regions of the U.S.
+
+\vspace{2mm}
+
+\textit{Software.}
+To do this, you are free to use any software you like (e.g., R, Python, or Stata).
+I highly recommend using R, which is free and is commonly used in health economics research.
+You can download the latest version of R \href{https://cran.r-project.org/}{here}.
+
+\vspace{2mm}
+
+\textit{Can I use AI?}
+I recommend you to use AI.
+There are two uses of AI, one that will make you learn faster than ever before,
+and one that will be useless to you.
+Experiment with using AI to help you understand the data, the code, and the concepts.
+Don't use AI to write your code for you, or to do the analysis for you.
+Also, it really shows when code has been written with AI.
+
+\vspace{2mm}
+
+\textit{What to hand in?}
+You should hand in a written document (pdf) that contains all answers to questions here
+and a code, highly commented to explain what each step does, including the code to create the analyses datasets and figures and tables.
+You can write a unique code or separate codes for different questions. Up to you.
+If you use R, this will be an R script.
+
+\vspace{2mm}
+
+\textit{What this is about?}
+You are part of an expert team of economists working for the U.S. government.
+Your team has been tasked with evaluating access to care for patients across the country,
+especially to evaluate the access to care for patients in rural and less populous areas.
+For now, your team is in charge of gathering data and information on the supply of healthcare services across the country.
+You need to put together some descriptives to better understand how things are currently.
+
+\vspace{7mm}
+
+\textbf{Part 1 - Explorations.}\\
+By looking through the CMS website,
+you realize there exists a dataset containing all the information on individual doctors and how much they billed for each service for Medicare in different years.
+This dataset is called the \textit{Medicare Physician \& Other Practitioners - by Provider and Service} (PUF).
+You think it may be useful, so you decide to download it and explore it.
+The webpage is \href{https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service}{here}.
+
+\vspace{3mm}
+
+\textbf{(a).} Download the dataset for \textbf{2017} and save it in a folder on your computer.
+Make sure this is the dataset at the provider and service level, not the one at the provider level or geography level.
+Best practice is to create a folder for the work for this problem set.
+In a folder that can be called ``input'', save the downloaded dataset. You can also do this through code, but it is not required.
+Then create an R script (or a script in the software of your choice) where your data work and explorations will be done.
+Load the dataset and explore it.
+What does it contain? How is it organized?
+Use the data dictionary and any resources you can find online to understand the dataset, its variables, and answer these questions.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The file is the \textit{Medicare Physician \& Other Practitioners -- by Provider and Service} PUF. It is organised at the \textbf{provider $\times$ HCPCS procedure code $\times$ place of service} level: each row is one (NPI, procedure, place-of-service) triple. For each row we observe who the provider is (NPI, name, credentials, entity code \texttt{I}/\texttt{O}, practice address, specialty, country, RUCA), which service was performed (HCPCS code, description, drug indicator), and billing information (total beneficiaries, total services, total beneficiary-day services, average submitted charge, average Medicare allowed amount, average Medicare payment, and average standardised payment). On the 2017 file there are about \textbf{9{,}847{,}443} rows and 28 variables.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(b).} What is the source of the data?
+Which patients are included to build this dataset?
+Do you think it is reliable? What are some of its limitations?
+What is an ``NPI''?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The data are produced by CMS from Medicare fee-for-service Part~B claims.
+The sample therefore covers \textbf{only Medicare fee-for-service beneficiaries} -- not Medicare Advantage enrollees, not the privately insured, not Medicaid-only patients, and not the uninsured.
+As administrative billing data the file is quite reliable for what it is designed to measure (payments on submitted and accepted claims), but it has important limitations:
+(i) non-FFS Medicare patients are absent, so specialties that serve mostly a privately insured or Medicare-Advantage population are under-represented;
+(ii) rows with fewer than 11 beneficiaries are suppressed for privacy, which slightly biases very rural counts;
+(iii) the specialty field is ``derived from the provider specialty code reported on the claim. For providers that reported more than one specialty code on their claims, this is the specialty code associated with the largest number of services.'' (see the data dictionary)
+This means that this may poorly capture the true specialty of providers who do a mix of general and specialised work, and that it may be noisy for providers who do a lot of different things.
+
+An \textbf{NPI} is a ``National Provider Identifier'' -- the unique 10-digit identifier that CMS (via NPPES) assigns to every U.S. health-care provider, whether an individual or an organisation. It is the key that links billing records to a specific provider.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(c).} Get some summary statistics on the dataset.
+First, restrict to individual providers with specialties that are physician specialties (i.e.\ drop non-physician specialties such as nurse practitioners, physician assistants, CRNAs, physical therapists, chiropractors, etc.).
+Also exclude weird specialties that look more like organizations.
+How many individual doctors are in the dataset? How many unique procedure codes are there?
+For each physician, compute the total medicare revenue they billed for that year (use variable \texttt{Avg\_Mdcr\_Alowd\_Amt} for the dollar value amount).
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+On the 2017 file we find \textbf{1{,}032{,}911} distinct NPIs in total. Restricting to individual providers (entity code \texttt{I}) leaves \textbf{971{,}638} NPIs, and further dropping non-physician specialties (NPs, PAs, CRNAs, therapists, chiropractors, optometrists, podiatrists, dentists/oral surgeons, psychologists/social workers, dietitians, pharmacists, and organisation-like entries such as ambulance suppliers, clinics, IDTFs, mass-immuniser billers, etc.) leaves \textbf{606{,}409} individual \textit{physicians}. Across those physicians there are \textbf{5{,}564} distinct HCPCS procedure codes.
+
+Total Medicare revenue per physician is computed as
+\[
+  \text{Rev}_i \;=\; \sum_{(j)} \texttt{Tot\_Srvcs}_{ij} \times \texttt{Avg\_Mdcr\_Alowd\_Amt}_{ij}
+\]
+where $j$ indexes the (HCPCS, place-of-service) rows of physician $i$.
+The mean Medicare-allowed revenue per individual physician is about \textbf{\$126{,}900} and the median is about \textbf{\$61{,}300}; the right tail is heavy, which is why the mean sits well above the median.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(d).} Compute the total number of distinct individual physicians per specialty.
+How many specialties are there?
+What are the top 10 most common specialties?
+(To do so, you can create a Latex or Excel table directly from the code.)
+Does it make sense to you that these specialties are the most common specialties?
+Which specialties are you less likely to encounter in this dataset (think about which patients the data covers)?
+Explain where the specialty field comes from and how it is constructed.
+Do you think it represents well the specialty of the physicians? Why or why not?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+After excluding non-physician specialties, the CMS PUF contains \textbf{68} distinct physician specialties. The top-10 by distinct individual NPIs in the 2017 file are:
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Specialty & \# physicians \\ \midrule
+Internal Medicine & 94{,}912 \\
+Family Practice & 81{,}809 \\
+Emergency Medicine & 42{,}876 \\
+Anesthesiology & 34{,}882 \\
+Diagnostic Radiology & 29{,}588 \\
+Obstetrics \& Gynecology & 21{,}765 \\
+Psychiatry & 21{,}148 \\
+Orthopedic Surgery & 20{,}851 \\
+Cardiology & 20{,}264 \\
+General Surgery & 18{,}977 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+It makes sense that primary-care specialties dominate (internal medicine, family practice), since most Medicare beneficiaries see a primary-care provider at least once a year. Specialties that treat mainly younger patients -- paediatrics, adolescent medicine, most of obstetrics -- are relatively rare in this file, because Medicare beneficiaries are overwhelmingly aged 65+.
+
+Based on the data dictionary,
+the specialty field in the CMS PUF comes from 
+``the provider specialty code reported on the claim.
+For providers that reported more than one specialty code on their claims, this is the specialty code associated with the largest number of services.''
+This is not a great measure for physician's actual specialization.
+}}{}
+
+\vspace{3mm}
+
+\textbf{(e).} You are worried that the specialty field in the CMS data does not capture well the true specialty of the related NPI.
+A colleague of yours mentions the NPPES data, which should cover all doctors in the U.S. and their specialty.
+They send it to you directly; they have processed it so that only individual physicians with MDs or DOs are included.
+This dataset is called \texttt{NPPES\_individuals\_MDDO.csv}.
+Load this dataset. How many individual physicians are in this dataset? How does it compare to before?
+How many distinct specialties?
+Which specialties now appear in the top 10 that were not in the top 10 before? Does it make sense?
+Display the top 10 specialties in this dataset,
+and get a table to include in your write-up like before.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+NPPES (restricted to individual MDs and DOs) contains \textbf{948{,}380} distinct physicians -- noticeably more than the 971{,}638 individuals in the CMS PUF after we drop non-physician specialties, which makes sense: NPPES lists \textit{all} licensed MDs/DOs, not only those who billed Medicare FFS in 2017. Using the \texttt{ptax\_label} field (individual specialty taxonomies) gives \textbf{171 distinct specialties}. The top-10 specialties are:
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Specialty & \# physicians \\ \midrule
+Internal Medicine & 143{,}699 \\
+Family Medicine & 123{,}124 \\
+Pediatrics & 65{,}535 \\
+Emergency Medicine & 49{,}403 \\
+Anesthesiology & 47{,}415 \\
+Psychiatry & 45{,}221 \\
+Obstetrics \& Gynecology & 38{,}296 \\
+Diagnostic Radiology & 33{,}971 \\
+Surgery & 31{,}515 \\
+Orthopaedic Surgery & 23{,}053 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+Compared with the CMS PUF, the non-physician specialties (NPs, PAs, CRNAs, therapists, chiropractors, etc.) are now absent, and specialties that serve younger patients -- paediatrics, OB/GYN, psychiatry -- move into the top 10.
+
+}}{}
+
+\vspace{5mm}
+
+You want to use the NPPES dataset to get a sense of the geographic distribution of medical services across regions of the U.S.
+You would like to examine whether specific specialists are more likely to be found in larger cities or regions.
+You have the sense that this is true anecdotically, but you want to see how true this is in the data.
+
+\vspace{3mm}
+
+One of your colleagues from the trade task force told you something interesting about \textit{population elasticities} to do this.
+She explained to you that she has used population elasticities to evaluate how ``responsive'' to the population of the region the production of some manufacturing goods were.
+The idea is to estimate  $\beta$ in the regression
+\begin{align*}
+    \ln Q_i = \beta \ln pop_i + \epsilon_i
+\end{align*}
+where $i$ is a region, 
+$Q_i$ is the quantity of the good produced in region $i$,
+and $pop_i$ is the population of region $i$.
+$\beta$ is the elasticity of the production of the manufacturing good $Q_i$ to population.
+If $\beta$ is large, the production of the good is highly sensitive to the region's population,
+which means you are much more likely to encounter this good in a large market than in a small market.
+
+\vspace{3mm}
+
+You think this is a useful concept for your purpose.
+In particular,
+you could run the regression for each physician specialty separately such that
+\begin{align*}
+    \ln N^S_i = \beta^S \ln pop_i + \epsilon_i
+\end{align*}
+where $N^S_i$ is the total number of physicians in specialty $S$ in region $i$.
+You would estimate $\beta$ for each specialty separately.
+
+\vspace{7mm}
+
+\textbf{Part 2 - Data cleaning} \\
+\textbf{(a).} You need to choose the relevant geographic unit to do the analysis.
+What is the most granular definition of a geography that you have available in the NPPES data?
+Explain why zip codes are probably too small for your analysis.
+One of your colleagues tells you that health economists use hospital referral regions (HRRs) as healthcare market definitions.
+Do some research and explain in 2-3 sentences what they are and how they are constructed.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The most granular geography in the NPPES/CMS files is the \textbf{5-digit ZIP code}. ZIPs are too small for our question: a single ZIP area typically has only a few thousand inhabitants and very few doctors, so counts are extremely noisy and most ZIPs would have zero physicians in almost every specialty. Moreover ZIPs are a \textit{postal-delivery} unit, not a health-care market -- patients routinely cross ZIP boundaries to obtain care, so ZIPs do not correspond to how patients actually use the system.
+
+\textbf{Hospital Referral Regions (HRRs)} are the standard health-economics definition of a regional tertiary-care market. They were built by the Dartmouth Atlas project: ZIPs were first grouped into Hospital Service Areas (HSAs) based on where their residents got most of their inpatient care, and HSAs were then aggregated into 306 HRRs based on where residents went for major cardiovascular surgery and neurosurgery. Each HRR therefore represents a self-contained market for specialised care.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(b).} While talking to this same colleague at the coffee machine,
+they told you they can send you two datasets.
+The first contains zip code to HRR mappings.
+The second gives you the total population for each HRR.
+This seems to be exactly what you need.
+Load the \texttt{hrr\_info.csv} dataset. How many HRRs are there? Does that make sense? What information is in this dataset?
+Load the \texttt{usps\_zip\_to\_hrr\_crosswalk.csv} dataset. How many HRRs does it map to? Does that make sense?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+\texttt{hrr\_info.csv} has \textbf{306 HRRs}, matching the Dartmouth Atlas definition. For each HRR it gives the HRR number (\texttt{hrrnum}), the name of the HRR's dominant city (e.g.\ ``MA- BOSTON''), the 2017 HRR population, and per-capita income.
+
+\texttt{usps\_zip\_to\_hrr\_crosswalk.csv} maps each U.S. 5-digit ZIP code to its HRR. It covers the same \textbf{306 HRRs} (as it should, since it is the source crosswalk used to build the HRR file) and about \textbf{40{,}862 ZIP codes}.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(c).} Merge the zip code to HRR crosswalk to the NPPES dataset.
+Before doing so, make sure the NPPES dataset's zip code is in string format with exactly 5 digits.
+If it is missing some digits, make sure to add zeros in front (you don't want ZIP code 02139 to say 2139 for example).
+Also make sure the zip code variable in the crosswalk is also in string format with five-digits zip codes.
+Which zip codes are not matched? Does it make sense to you?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+After padding both ZIP variables to 5-character strings (so that e.g.\ \texttt{02139} is preserved), the NPPES physician file merges to the crosswalk for \textbf{936{,}125 out of 948{,}380} physicians; about \textbf{12{,}255} NPIs (roughly 1.3\%) fail to match. These are overwhelmingly providers with practice addresses outside the 50 states + DC (Puerto Rico, U.S. territories, APO/FPO military ZIPs, the occasional foreign address) plus a handful of malformed ZIP codes. This makes sense because HRRs are defined only for the 50 states and DC.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(d).} Now, merge with the HRR population information.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+We merge \texttt{hrr\_info.csv} onto the physician file by \texttt{hrrnum}. All 306 HRRs appear in both files, so every physician that already has an HRR receives a \texttt{pop\_2017}.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(e).} Apply restrictions to the data: include only observations that are matched to an HRR.
+How many physicians are in the dataset now?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+We keep only NPIs that matched an HRR and drop the handful of non-physician entries still present in NPPES (e.g.\ ``Independent Medical Examiner'', ``Student in an Organized Health Care Education/Training Program''). After these two restrictions the physician-level analysis file has about \textbf{935{,}953} physicians.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(f).} You are now finishing up your analysis dataset.
+You want a dataset that a the physician level (each row is a physician).
+It should include the necessary geography-level variables and the specialty of the physician.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The final analysis file has one row per NPI, with the columns \texttt{npi}, \texttt{zip5}, \texttt{hrrnum}, \texttt{pop\_2017}, and \texttt{specialty}. See the R script (Part~2 block) for the construction.
+
+}}{}
+
+\vspace{7mm}
+
+\textbf{Part 3 - Analysis.}
+You will compute the population elasticities for each specialty.
+
+\vspace{3mm}
+
+\textbf{(a).} Let's start with internal medicine.
+Subset your dataset to internal medicine only.
+Now get a dataset at the HRR level that gives you the total number of physicians in internal medicine for each HRR and the total population of the HRR.
+You need to use $\ln$. Create variables for the $\ln$ of the number of physicians and $\ln$ of the population.
+Run the regression. What is the estimate for the population elasticity for internal medicine?
+Is it close to 1? What does it mean in terms of the distribution of internal medicine physicians across regions of the U.S.?
+Interpret the coefficient in words (like you do for price elasticities for example).
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+Aggregating the physician-level file to an HRR-level count and running the OLS
+\[
+  \ln N^{IM}_i \;=\; \alpha + \beta \ln pop_i + \epsilon_i
+\]
+on the 306 HRRs (every HRR has at least one internal-medicine physician) gives
+\[
+  \widehat{\beta}^{\,IM} \;\approx\; 1.20.
+\]
+The elasticity is slightly larger than 1. An elasticity of exactly 1 would mean that the number of internal-medicine physicians scales one-for-one with population, so the per-capita supply is the same in every HRR. An elasticity of 1.20 means that a 1\% increase in population is associated with a 1.20\% increase in the number of internal-medicine physicians: when HRR population doubles, the number of internal-medicine physicians rises by a factor of $2^{1.20}\approx 2.30$, i.e.\ about 30\% \textit{more} than proportionally. In plain words, large HRRs have \textit{more} internal-medicine physicians per capita than small HRRs, but the gap is modest.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(b).} Now, let's do it for transplant surgery.
+What is the population elasticity for Transplant Surgery as a specialty?
+What happens when there is no transplant surgeon in an HRR?
+Is it included in the dataset and the regression?
+Can you see why this may create a problem?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+Using the NPPES label \texttt{Transplant Surgery} and running the same OLS on HRRs where $N>0$ gives $\widehat{\beta}^{\,TS}_{OLS}\approx 0.87$, estimated on only \textbf{125} HRRs because \textbf{181 of the 306 HRRs have zero transplant surgeons} (transplant surgery is a highly concentrated specialty, with only about 784 transplant surgeons nationally). Those 181 zero-HRRs are dropped from the OLS because $\ln 0$ is undefined. This is a serious problem here: (i) the zero HRRs are exactly the small, rural markets that identify the ``rare in small markets'' pattern, so dropping them \textbf{biases the estimate strongly toward zero}; and (ii) the coefficient is no longer the population elasticity of transplant surgeons, but the elasticity \textit{conditional on having at least one transplant surgeon} -- i.e.\ the elasticity among large/medium HRRs only. Because transplant surgeons are absent from a majority of HRRs, this conditional-on-presence sample is very non-random.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(c).} You went to talk to your trade colleague who told you about the population elasticities.
+She tells you that it is a well known problem:
+even if you added a zero for HRRs with no physician in a specialty, when you take the log, this would be undefined.
+$\ln 0$ is undefined.
+She tells you that the way around it is to use poisson regression using the package \texttt{fixest} in R.
+Instead of computing $\ln N_i$, you actually run a poisson regression with a syntax like \texttt{fepois(N \textasciitilde{} log\_pop\_2017), data = d)}
+where $N$ is the variable for the number of physicians in the specialty in HRR $i$ and $log\_pop\_2017$ is the log of population of the HRR
+and this actually estimates the elasticity you want through a poisson regression:
+\begin{align*}
+    \ln E[ N_i | \ln pop_i] = \beta^{S} \ln pop_i
+\end{align*}
+Do this for transplant surgeons:
+you need to first add rows for HRRs with zero physicians in an HRR,
+then run the regression on the full dataset with all 306 HRRs.
+What is the population elasticity for Transplant Surgery now?
+Is it different than before? How?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The fix is a Poisson regression with a log link
+\[
+  \ln E[N^{TS}_i \mid \ln pop_i] \;=\; \alpha + \beta \ln pop_i,
+\]
+which is well defined even when $N^{TS}_i = 0$. In R with the \texttt{fixest} package:
+\begin{center}
+\texttt{fepois(N \textasciitilde{} log(pop\_2017), data = ts\_full)}
+\end{center}
+after padding \texttt{ts\_full} so that every one of the 306 HRRs appears with its count of transplant surgeons (0 where there are none). This yields
+\[
+  \widehat{\beta}^{\,TS}_{\text{Poisson}} \;\approx\; 1.40,
+\]
+\textbf{much larger} than the 0.87 we obtained from the OLS on positives only. Restoring the 181 zero-HRRs pushes the coefficient up sharply, as expected: those zero HRRs are small, so their zero counts strongly reinforce the ``many transplant surgeons only in very large HRRs'' pattern. More importantly, the Poisson estimate is now the true population elasticity over the whole country, rather than a selected elasticity computed only among HRRs where transplant surgery is already present. A coefficient of $1.40$ means that when HRR population doubles, the expected number of transplant surgeons rises by a factor of $2^{1.40}\approx 2.64$ -- so transplant surgeons are \textit{substantially more} concentrated in large HRRs.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(d).} You now want to write a code that computes the population elasticity for all specialties using the poisson regression as we just did.
+Make sure to create a dataset that has every HRR for each specialty before running the regression.
+Store all the population elasticity estimates in a dataset indicating the specialty.
+\textit{Hint: you can either use a loop or carefully thought through fixed effects.}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+For each of the 169 specialties in the final analysis file we construct a 306-row HRR panel (filling in zeros where the specialty is absent in an HRR) and run \texttt{fepois(N \(\sim\) log(pop\_2017), data=d)}; see the loop in the R script. We store the estimated $\beta$ and the national total number of physicians in that specialty. The resulting file (\texttt{elasticities.csv}) has one row per specialty.
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(e).} Now, you have a dataset with the population elasticities for each specialty.
+You would like to illustrate in one graph how the population elasticities differ across specialties.
+Does it differ a lot across specialties? Illustrate this in a graph, like a histogram for example.
+The histogram must be created through code and saved as png or pdf, and included in your write-up.
+Clean-up the look of the graph to make it look nice and professional (e.g., add axis labels, title, etc.).
+Play around with the histogram bandwidth so that it captures the heterogeneity best.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+Across the 169 specialties, the Poisson population elasticities range from about \textbf{0.77} (for the largest, most generalist specialties such as family medicine) to about \textbf{1.86} (for very small, highly specialised fields such as radiological physics), with a mean around \textbf{1.21} and a median around \textbf{1.18}. Most specialties lie in a fairly tight band between 1.0 and 1.3, but a long right tail of small, highly specialised specialties sits well above~1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{material_PS6/New_Claude_solution/elasticity_hist.pdf}
+\caption{Distribution of Poisson population elasticities across specialties.}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(f).} You started this whole quest to evaluate whether specialists are more likely to be found in larger cities or regions.
+Here, there are many specialties. Some of them are broader in scope, like internal medicine or general practice, while others are much more specialized, like neurosurgery or cardiac surgery.
+Your intuition tells you that highly specialized specialties do not have a lot of physicians in them \textit{nationally}.
+A way to see what physician specialties are ``specialized'' is to look at the total number of physicians in each specialty across the country.
+Specialties with a small number of physicians are rarer and you think they are more specialized.
+For each specialty, count the total number of physicians in that specialty across the country using your data.
+Then, create a scatter plot with the population elasticity on the y-axis and the total number of physicians in the specialty on the x-axis.
+Once again, clean up the look of the graph to make it look nice and professional (e.g., add axis labels, title, etc.).
+The histogram must be created through code and saved as png or pdf, and included in your write-up.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{material_PS6/New_Claude_solution/elasticity_scatter.pdf}
+\caption{Population elasticity vs.\ log of the total number of physicians in the specialty nationally.}
+\end{figure}
+
+\FloatBarrier
+
+}}{}
+
+\vspace{3mm}
+
+\textbf{(g).} Interpretation: what does the graph look like?
+Is there a relationship between the population elasticity and the total number of physicians in the specialty?
+Could you summarize the strength of this relationship in one number to give to your boss?
+(Hint: use a regression)
+What is that number? Is it large? Is it statistically significant?
+What does this mean in terms of the distribution of specialists across regions of the U.S.?
+What do you think are the implications of this for patients in rural areas?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+The scatter shows a clear \textbf{negative} relationship between the population elasticity and the national size of the specialty: very specialised fields (few physicians nationally) tend to have elasticities well above 1, while the largest, most general specialties (family medicine, internal medicine) cluster around or below~1. Summarising this in one number with the linear regression
+\[
+  \widehat{\beta}^S \;=\; a + b \ln(\text{size of specialty}^S)
+\]
+gives a slope of $\widehat{b} \approx -0.042$ with a standard error of about $0.006$ ($t \approx -6.6$, $R^2 \approx 0.21$). The sign is in the expected direction, the slope is \textbf{strongly statistically significant}, and its magnitude is economically meaningful: doubling the national size of a specialty lowers the implied elasticity by roughly $0.042 \times \ln 2 \approx 0.029$.
+
+The economic takeaway is that specialised physicians are \textit{much more} concentrated in large HRRs than generalists. For patients in rural areas the implication is that they have reasonable local access to primary care but little-to-no local access to the most specialised physicians: to get specialised care they have to travel to a larger HRR, or go without.
+
+}}{}
+
+\vspace{7mm}
+
+\textbf{Conclusion:} you showed this to your boss, and they are impressed.
+You tell her that you can also do this for the number of procedures performed in each specialty, not just the number of physicians.
+You expect similar findings: rarer procedures are more sensitive to population, which means they are more likely to be found in larger cities and regions.
+What does this mean for patients in rural areas who need these procedures? How do they get them, when they get them at all?\\
+\textit{Well, let's talk about this in our last week!}
+
+\vspace{3mm}
+
+Note that you have created a graph similar to the one in the paper by Dingel, Gottlieb, Lozinski, \& Mourot (2024) available \href{http://www.jdingel.com/research/DGLM_MSTMS.pdf}{here}.
+See Figure 7b.
+This is one of the first figures we looked at when we started on this project.
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

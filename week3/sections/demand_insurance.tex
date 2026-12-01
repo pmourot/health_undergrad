@@ -569,13 +569,13 @@
 
     Assume
     \begin{itemize}
-        \item Your intial wealth is \$100,000
+        \item Your initial wealth is \$100,000
         \item You are risk-averse with utility function $U(x) = \sqrt{x}$
         \item The probability to be sick is 10\%
         \item If you get sick, medical expenses are \$40,000
     \end{itemize}
     \vspace{8mm}
-    $\implies$ How much are you willing to pay for health insuarnce with \textbf{full} coverage?
+    $\implies$ How much are you willing to pay for health insurance with \textbf{full} coverage \textit{above your expected loss}?
 \end{frame}
 %---------------------------------------------------------------------
 \begin{frame}{Willingness-to-pay for health insurance}
@@ -693,7 +693,48 @@
     Risk-premium (RP): {\color{red}$RP = \$519$}
     \vspace{5mm}
 
-    $\implies$ You would be willing to pay up to \$519 for full health insurance coverage!
+    $\implies$ You would be willing to pay up to \$519 for full health insurance coverage \textit{above your expected loss}!
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Willingness-to-pay for health insurance}
+
+    Expected value (EV): {\color{red}$EV =96,000$}
+    \vspace{5mm}
+
+    Expected utility (EU): {\color{red}$EU = 309.10$}
+    \vspace{5mm}
+
+    Certainty equivalent (CE): {\color{red}$CE = \$95,481$}
+    \vspace{5mm}
+
+    Risk-premium (RP): {\color{red}$RP = \$519$}
+    \vspace{5mm}
+
+    $\implies$ You would be willing to pay up to \$519 for full health insurance coverage \textit{above your expected loss}!\\
+    $\implies$ Okay, that's your risk-premium here. But then what is your \newbold{willingness-to-pay} for full health insurance coverage?
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Willingness-to-pay for health insurance}
+    \newbold{Willingness-to-pay} for full health insurance coverage? Two ways :
+    \begin{itemize}
+        \item Using the risk-premium
+        \begin{align*}
+                &WTP = \text{expected loss} + \text{risk premium}\\
+                &\Leftrightarrow WTP = 0.1 \times 40,000 + 519\\
+                &\Leftrightarrow WTP = 4,519
+        \end{align*}
+        \item Using the utility function
+        \begin{align*}
+            &U(100,000 - WTP) = EU\\
+            \Leftrightarrow &\sqrt{100,000 - WTP} = 309.10\\
+            \Leftrightarrow &WTP = 100,000 - (309.10)^2\\
+            \Leftrightarrow &WTP = 4,519
+        \end{align*}
+    \end{itemize}   
+    \vspace{-3mm}
+    $\implies$ You would be willing to pay up to \$4,519 for full health insurance coverage!
 
 \end{frame}
 %---------------------------------------------------------------------
@@ -701,13 +742,13 @@
 
     Assume
     \begin{itemize}
-        \item Your intial wealth is \$100,000
+        \item Your initial wealth is \$100,000
         \item You are risk-averse with utility function $U(x) = \sqrt{x}$
         \item The probability to be sick is 10\%
         \item If you get sick, medical expenses are \$40,000
     \end{itemize}
     \vspace{8mm}
-    $\implies$ How much are you willing to pay for health insurance with \textbf{full} coverage? {\color{red}$\$519$}\\
+    $\implies$ How much are you willing to pay for health insurance with \textbf{full} coverage? {\color{red}$\$4,519$}\\
     $\implies$ What about if not full coverage? \only<2>{\textit{Next class!}}
 \end{frame}
 %---------------------------------------------------------------------

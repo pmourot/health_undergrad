@@ -1,0 +1,851 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\usepackage{xcolor}
+\usepackage{etoolbox}  %Supports toggle commands
+\usepackage{graphicx}
+\definecolor{darkblue}{RGB}{0,0,139}
+
+%SETTINGS
+\newtoggle{solutions} \togglefalse{solutions}
+
+\begin{document}
+
+\begin{center}
+\textbf{Final Exam} \\
+Introduction to Health Economics: EC 387 \\
+Boston University \\
+Spring 2026 \\
+Professor Pauline Mourot
+\end{center}
+
+\vspace{1em}
+
+\begin{itemize}
+  \item  \textbf{Please write your answers directly on the exam.}
+
+  \item The exam is scheduled for 120 minutes. There are a total of 100 possible points on the exam.
+
+  \item This exam contains 2 parts. Part I contains 15 true/false/uncertain questions. Part II contains three quantitative exercises.
+
+  \item Make sure you did not forget any question.
+
+  \item This is a closed-book, closed-note exam. You may use a calculator.
+
+  \item If you use separate pieces of paper, please carefully number your answers so that it is clear which question you are answering.
+
+  \item \textbf{Please read the instructions carefully.}
+
+  \item \textbf{You may receive partial credit if you show your work.} An incorrect answer with no justification or explanation will likely receive no credit.
+\end{itemize}
+
+\vspace{80mm}
+
+(See next page)
+\clearpage
+
+\noindent \textbf{PART I: TRUE/FALSE/UNCERTAIN [45 points]}\\
+
+For each of the questions below, please explain your answer.
+The quality of the explanation is an important part of the grade for these problems and
+can also help you earn substantial partial credit.
+In answering each question, 1-3 sentences of explanation should be sufficient.
+
+\vspace{7mm}
+
+\noindent \textbf{QUESTION 1}\\
+The geographic variation in healthcare utilization per Medicare enrollee across hospital referral regions (HRRs) in the United States is primarily driven by differences in characteristics of the place,
+rather than differences in characteristics of patients, and physician individual preferences have been found to be a key driver for treatment intensity differences across HRRs.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE. FGW (2016) found that place versus patient is 50/50.
+Molitor (2018) found that physicians that move to a new place tend to converge to the treatment intensity of the new place, which suggests that physician preferences are not a key driver of treatment intensity differences across HRRs.
+
+}}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 2}\\
+Patents give limited incentives to innovate for pharmaceutical companies.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        False. Patents are a trade-off between market power and incentives to innovate.
+        Why incentives to innovate? Because patents give monopoly power to the patent holder, which allows them to charge a price above marginal cost and earn positive profits.
+        These profits provide an incentive for firms to invest in research and development (R\&D) to create new drugs, as they can potentially recoup their investment and earn a return on it through the monopoly pricing enabled by patents.
+        We mentioned three papers in class that provide empirical evidence that lower profits reduce innovation.
+
+    }}{\vspace{80mm}
+
+    \clearpage}
+
+    \vspace{3mm}
+
+\noindent \textbf{QUESTION 3}\\
+In the healthcare sector,
+chain ownership necessarily decreases the quality of care provided to patients.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE/UNCERTAIN. While the dialysis paper by Eliason, Heebsh, McDevitt, and Roberts (2020) found that chain ownership of dialysis centers was associated with lower quality of care,
+        La Forgia and Bodner (2024) found the opposite for fertility clinics.
+        Could discuss which dimensions of quality changed in each paper, or could discuss the differences between the two markets (dialysis is local, fertility clinics are growing markets).
+
+
+    }}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 4}\\
+The geographic variation in healthcare expenditures per enrollee are different for Medicare and the privately insured,
+and this is mostly due to differences in utilization rather than prices.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE. This is Cooper et al. (2019) who found that the geographic variation in healthcare expenditures per enrollee is very different between Medicare and the privately insured, with a correlation at most of 0.16.
+        Quantities are more correlated, at around 0.5, but prices much less.
+        Can discuss that prices for the privately insured vary a lot across services, across regions, within regions, and even within hospitals.
+
+    }}{\vspace{80mm}
+
+    \clearpage}
+
+    \vspace{3mm}
+
+\noindent \textbf{QUESTION 5}\\
+A health insurance plan with a premium of \$2,600 per year, a coinsurance rate of 25\%, no deductible and no out-of-pocket maximum has an actuarial value of 35\%.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE – The actuarial value of this plan is $1 - 0.25 = 0.75$ or 75\%.
+        \begin{align*}
+        AV &= \frac{\mathbb{E}[\text{Insurer Payments}]}{\mathbb{E}[\text{Total Spending}]}\\
+        &= \frac{ \mathbb{E}[(1 - 0.25) * \text{Total Spending}]}{\mathbb{E}[\text{Total Spending}]}\\
+        &= 0.75 \frac{\mathbb{E}[\text{Total Spending}]}{\mathbb{E}[\text{Total Spending}]}\\
+        &= 0.75
+        \end{align*}
+
+    }}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 6}\\
+Though adverse selection could shape contract features offered by insurers like plan generosity or coverage for certain medical procedures or coverage in theory,
+there is no empirical evidence that health insurers respond to such selection incentives.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE. We saw in class the research by Geruso, Layton and Prinz (2019) which
+        showed that health insurers responded to selection incentives by making drug formularies more restrictive in the ACA Marketplace plans compared to self-insured employers' plans
+        when the drugs are used by less profitable patients.
+
+
+    }}{\vspace{80mm}
+
+    \clearpage}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 7}\\
+How we pay healthcare providers has a limited impact on what treatment patients end up getting because of medical ethics.
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE. We saw research in class that shows that healthcare providers respond to financial incentives.
+        Can cite the C-section paper by Johnson and Rehavi (2016), the Paclitaxel study, changes after the DRG payments, budle payment in dialysis, etc.
+        Could also discuss non-profit hospitals and how they respond to financial incentives.
+
+
+    }}{\vspace{90mm}}
+
+    \vspace{3mm}
+
+\noindent \textbf{QUESTION 8}\\
+Counting the number of doctors in a city is an accurate measure of medical care access for the population living in that city. 
+
+    \iftoggle{solutions}{
+        { \color{darkblue}
+
+        \vspace{5mm}
+
+        FALSE. Dingel et al (2024) show that patients travel for care,
+        so if a city with 3 doctors is 15km away from a large city like NYC,
+        while another one is 100km away from any city,
+        the access to care for patients varies drastically between the two while the number of doctors in the city is the same.
+        The quality of options and how far they are matters: proximity-concentration trade-off.
+
+    }}{\vspace{80mm}
+
+    \clearpage}
+
+    \vspace{3mm}
+
+\noindent \textbf{QUESTION 9}\\
+Suppose there are two health insurance plans with different cost-sharing contracts.
+One plan (“Plan A”) has a fixed deductible, but no cost-sharing once the deductible has been met
+(i.e., zero coinsurance rate beyond the deductible).
+The other plan (“Plan B”) has no deductible but a constant coinsurance rate and no out-of-pocket maximum.
+A risk-averse individual will prefer Plan A because it has a higher actuarial value.
+
+\iftoggle{solutions}{
+{ \color{darkblue}
+
+\vspace{5mm}
+
+UNCERTAIN - It is true that holding all else constant, a risk-averse individual will prefer a plan with more
+comprehensive coverage, and that plans with higher actuarial values have more comprehensive coverage on average.
+However, whether or not a risk-averse individual will prefer a given plan depends on the individual's degree of risk aversion,
+their income, and their likelihood of experiencing each state of the world, as well as the specific values of the deductible,
+coinsurance rate, premium, and OOP max.
+Furthermore, knowing only that Plan A has a fixed deductible and no cost-sharing is not sufficient
+to guarantee that it has a higher actuarial value than the constant coinsurance rate and no OOP max in Plan B.
+We do not know the size of the deductible, the size of the coinsurance rate, or the distribution of medical costs in the population,
+and these specific pieces of information are necessary for calculating the AV of each plan.
+Suppose, for example, that the coinsurance rate is very low, and the fixed deductible is very high,
+then we could come up with a reasonable utility function and set of parameters under which the individual would prefer Plan B to Plan A.
+
+}}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 10}\\
+Healthcare occupations that saw the largest growth in earnings in the past decades are very specialized doctors.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE. That's the paper by Gottlieb, Mahoney, Rinz, and Udalova (2025)  who show it is mostly nurses and midlevels.
+Important point is that it differs from non-Healthcare (slide 10 of week 11).
+
+}}{\vspace{80mm}
+
+\clearpage}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 11}\\
+The distribution of physicians across the U.S. that would maximize the quality of care in the country would be uniform, i.e., the same number of physicians per capita in each city.
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE. See Dingel et al. (2024): proximity-concentration trade-off.
+Concentrating production because of economies of scale: division of labor, productivity gains, learning by doing, sharing expensive machines, etc.
+
+}}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 12}\\
+In a selection market with imperfect information,
+imposing an insurance mandate necessarily decreases the average cost for insurers.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE.
+The expected impact of an insurance mandate on the average cost for insurers depends on the
+type of selection in the market.
+If there is advantageous selection, an insurance mandate would increase the average cost for insurers,
+because it would bring in more high-cost consumers.
+In the case of adverse selection, an insurance mandate would decrease the average cost for insurers,
+because it would bring in more low-cost consumers.
+That is what Hackmann, Kolstad, and Kowalski (2015, AER) found in Massachusetts when they implemented an insurance mandate in 2006.
+
+
+}}{\vspace{80mm}
+
+\clearpage}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 13}\\
+Economists have shown that there does not seem to be sufficient Antitrust enforcement in the hospital industry.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+TRUE. Brot, Cooper, Craig, and Klarnet (2024).
+
+}}{\vspace{90mm}}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 14}\\
+In the Rotschild and Stiglitz (1976) model of insurance markets with asymmetric information,
+the existence of high-risk consumers make the low-risk consumers worse off compared to the full information case.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+TRUE.
+When the insurer cannot tell the consumer types apart,
+the contract that the low-risk consumers would buy in the perfect information case would attract high-risk consumers, so the insurer would not offer that contract.
+When a separating equilbrium exists,
+the insurer would offer a contract that is more expensive and less generous than the one the low-risk consumers would buy in the perfect information case.
+This contract lies on a lower indifference curve compared to the full information contract,
+so the low-risk consumers are worse off than in the full information case.
+
+}}{\vspace{80mm}
+
+\clearpage}
+
+\vspace{3mm}
+
+\noindent \textbf{QUESTION 15}\\
+In spite of the reforms implemented in the Affordable Care Act,
+there are still many people in the United States who are uninsured,
+and the main reason for this is the existence of EMTALA.
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{5mm}
+
+FALSE/UNCERTAIN. There are still many people uninsured in the US, but the main reason is not EMTALA.
+EMTALA requires hospitals to provide emergency care to anyone who needs it, regardless of their insurance status, but it does not provide comprehensive coverage for all healthcare needs.
+It may be one reason but not the only one.
+Other reasons include very low WTP for insurance, Medicaid expansions not in every state, search costs, lack of information, etc.
+
+}}{\vspace{100mm}}
+
+
+\vspace*{\fill}
+\begin{center}
+(See next page)
+\end{center}
+\newpage
+
+\noindent \textbf{PART II: Quantitative Exercises [55 points]}\\
+
+\vspace{5mm}
+
+\noindent \textbf{Exercise 1: Demand for insurance [20 points]}\\
+
+\vspace{3mm}
+
+Jessica faces uncertainty over her health state next year. She currently has \$6,500 of wealth.
+With 40\% probability she will have no health expenses. With 40\% probability,
+she will need to spend \$900 addressing medical issues. With 20\% probability, she will
+need to spend \$2,400 addressing medical issues. Assume her utility of wealth is given
+by 
+\begin{equation*}
+    U(w) = \ln (w)
+\end{equation*}
+
+\vspace{3mm}
+
+\textbf{(a).} Without any insurance, what is Jessica's expected wealth next year?
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+Jessica's expected wealth is the sum of the possible wealth outcomes weighted by their probabilities:
+\begin{align*}
+E[W] &= 0.4 \times 6500 + 0.4 \times (6500 - 900) + 0.2 \times (6500 - 2400) \\
+&= 0.4 \times 6500 + 0.4 \times 5600 + 0.2 \times 4100 \\
+&= 2600 + 2240 + 820 \\
+&= \$5,660.
+\end{align*}
+
+}}{\vspace{80mm}}
+
+\textbf{(b).} Without any insurance, what is Jessica's expected utility next year? (round answer to one decimal point)
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+Jessica's expected utility is the sum of the utilities of the possible wealth outcomes weighted by their probabilities:
+\begin{align*}
+E[U] &= 0.4 \times \ln(6500) + 0.4 \times \ln(6500 - 900) + 0.2 \times \ln(6500 - 2400) \\
+&= 0.4 \times \ln(6500) + 0.4 \times \ln(5600) + 0.2 \times \ln(4100) \\
+&\approx 0.4 \times 8.78 + 0.4 \times 8.63 + 0.2 \times 8.32 \\
+&\approx 3.51 + 3.45 + 1.66 \\
+&\approx 8.6.
+\end{align*}
+
+}}{\vspace{80mm}}
+
+\textbf{(c).} What is Jessica's associated certainty equivalent from facing this lottery? (round answer to one decimal point)
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+The certainty equivalent is the amount of wealth that gives Jessica the same utility as the expected utility of the lottery. We can find it by solving the equation:
+\begin{equation*}
+U(CE) = E[U].
+\end{equation*}
+Substituting the utility function and the expected utility we calculated:
+\begin{align*}
+\ln(CE) &= 8.6 \\
+CE &= e^{8.6} \\
+&\approx \$5,400.2.
+\end{align*}
+
+}}{\vspace{60mm}}
+
+\textbf{(d).} Would Jessica be willing to purchase a full insurance plan for a premium of \$2,400?
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+Need to compare the utility with and without the proposed insurance plan.
+With insurance, expected utility is
+\begin{equation*}
+U(6500 - 2400) = \ln(4100) \approx 8.32,
+\end{equation*}
+which is less than the expected utility without insurance (8.6). Therefore, Jessica would not be willing to purchase the insurance plan at this premium.
+}}{\vspace{60mm}}
+
+
+\textbf{(e).} What is the maximum amount of money Jessica would be willing to pay for a full insurance plan? (round answer to one decimal point)
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+
+{\color{darkblue}
+
+Note: I have confused them in 2026 slides week 3 between RP (example when I had no wealth) versus WTP because forgot to finish my sentence\dots so accept both risk premium or WTP.
+
+You could get it such that
+\begin{align*}
+U(6500 - WTP) &= E[U] \\
+\ln(6500 - WTP) &= 8.6 \\
+6500 - WTP &= e^{8.6} \\
+WTP &= 6500 - e^{8.6} \\
+&\approx \$1,099.8.
+\end{align*}
+
+Alternatively, this could correspond to the risk premium (ignoring initial wealth), which is the difference between the expected wealth and the certainty equivalent of the initial bet:
+\begin{align*}RP &= E[W] - CE \\
+&= 5660 - 5400.2 \\
+&= \$259.8.
+\end{align*}
+(accept if they stop here)
+
+and then\begin{align*}
+    WTP = \text{expected loss} + \text{risk premium}\\
+    = 0.4 \times 900 + 0.2 \times 2400 + 259.8 \\
+    = 360 + 480 + 259.8 \\
+    = \$1,099.8.
+\end{align*}
+
+}}{\vspace{80mm}}
+
+\textbf{(f).} What would the actuarially fair premium for a full insurance plan for Jessica be?
+
+\vspace{3mm}
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+Actuarially fair premium means that premium is equal to expected cost (profits are zero for the insurer).
+\begin{align*}
+\text{Fair Premium} &= E[\text{Cost}] \\
+&= 0.4 \times 0 + 0.4 \times 900 + 0.2 \times 2400 \\
+&= 0 + 360 + 480 \\
+&= \$840.
+\end{align*}
+
+}}{\vspace{200mm}}
+
+(See next page)
+\newpage
+
+\noindent \textbf{Exercise 2: Drug pricing [20 points]}\\
+
+\vspace{3mm}
+
+A pharmaceutical company has just brought a new specialty drug to market to treat a chronic condition.
+The drug is not yet covered by insurance, so patients have to pay out of pocket if they want to obtain it.
+
+\vspace{3mm}
+
+Patients with the condition share the following demand curve for the drug:
+\begin{align*}
+Q &= 0 \quad \text{if } P > 300 \\
+Q &= 60 - 0.2\,P \quad \text{if } 20 < P \leq 300 \\
+Q &= 56 \quad \text{if } P \leq 20
+\end{align*}
+
+That is, demand is piecewise linear with a maximum quantity demanded of $Q = 56$ units per year.
+
+\vspace{3mm}
+
+The downward-sloping segment reflects the fact that the drug remains partially effective even when not taken at the full recommended dose, so patients facing a high price will choose to take fewer doses than the prescribed $Q = 56$.
+
+\vspace{3mm}
+
+The firm spent \$8{,}000{,}000 to develop the drug, and the marginal cost of producing each unit is constant at \$20.
+
+\vspace{3mm}
+
+The patent holder is a monopolist serving a market of $10{,}000$ patients with the condition, all of whom share the demand curve above.
+
+\vspace{7mm}
+
+\textbf{Uniform per-unit pricing}
+
+\vspace{3mm}
+
+Assume first that the monopolist can only choose a single per-unit price and may not engage in any form of price discrimination.
+
+\vspace{3mm}
+
+\textbf{(a).} What price per unit maximizes the firm's profit, and what is the resulting total profit?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+To find the profit-maximizing price, we begin by inverting the (downward-sloping segment of the) demand curve so that price is expressed as a function of quantity:
+\begin{align*}
+Q &= 60 - 0.2\,P \\
+0.2\,P &= 60 - Q \\
+P(Q) &= 300 - 5Q.
+\end{align*}
+
+Total revenue per consumer is then
+\begin{equation*}
+R(Q) = P(Q)\,Q = (300 - 5Q)\,Q \quad \text{for } 0 \leq Q \leq 56,
+\end{equation*}
+and marginal revenue is
+\begin{equation*}
+MR(Q) = 300 - 10Q.
+\end{equation*}
+
+Setting $MR$ equal to the constant marginal cost of \$20:
+\begin{align*}
+300 - 10Q &= 20 \\
+10Q &= 280 \\
+Q^* &= 28.
+\end{align*}
+
+The profit-maximizing per-consumer quantity is therefore $Q^* = 28$ units, and the corresponding price is
+\begin{equation*}
+P^* = 300 - 5(28) = \$160.
+\end{equation*}
+
+Since all $10{,}000$ patients have identical demand, each one purchases $28$ units at \$$160$ per unit.
+
+\vspace{3mm}
+
+Total profit is revenue minus variable cost minus the fixed development cost:
+\begin{equation*}
+\underbrace{160 \cdot 28 \cdot 10{,}000}_{\text{Revenue}}
+- \underbrace{20 \cdot 28 \cdot 10{,}000}_{\text{Total Variable Cost}}
+- \underbrace{8{,}000{,}000}_{\text{Fixed cost}}
+= \$31{,}200{,}000.
+\end{equation*}
+
+}}{
+
+\vspace*{\fill}
+\begin{center}
+(See next page)
+\end{center}
+\newpage
+
+.
+\vspace{80mm}
+}
+
+\vspace{3mm}
+
+\textbf{Two-part pricing menu}
+
+\vspace{3mm}
+
+Now suppose that, instead of being restricted to a single per-unit price, the firm can offer the consumer the following two pricing options.
+The marginal cost of production is still \$20 per unit.
+
+\vspace{3mm}
+
+\textbf{[Option A]} The consumer can purchase as many units as desired throughout the year at a per-unit price of \$$X$.
+
+\vspace{2mm}
+
+\textbf{[Option B]} The consumer pays an upfront annual subscription fee of \$$Z$, and afterwards purchases units throughout the year at a reduced per-unit price of \$$Y$.
+
+\vspace{3mm}
+
+Assume consumers compare the two options and pick whichever one is best for them, making fully rational and informed choices based on a complete understanding of their own demand for the drug.
+
+\vspace{3mm}
+
+\textbf{(b).} Will the monopolist offer both options, or just one of them? If one, which one and why? Explain intuitively in a couple of sentences.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+Because all consumers are identical, the monopolist offers only one option.
+The firm's preferred option is Option B (the two-part tariff): the upfront fee allows the firm to extract the consumer surplus that would otherwise remain with the patients, while the reduced per-unit price expands the quantity sold beyond the monopoly level.
+
+}}{\vspace{160mm}}
+
+\vspace{3mm}
+
+\textbf{(c).} What are the firm's profit-maximizing values of \$$X$, \$$Y$, and \$$Z$ given the setup above?
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+\textbf{Option A:} If only Option A were offered, the firm would behave as in part (a) and set $MR = MC$, yielding $Q^* = 28$ and
+\begin{equation*}
+X = P^* = \$160.
+\end{equation*}
+
+\vspace{3mm}
+
+\textbf{Option B:} The firm sets the per-unit price equal to marginal cost ($Y = \$20$), since pricing below MC would generate losses on each unit and pricing above MC would shrink the consumer surplus that the firm captures through the fixed fee.
+At $Y = 20$, demand is at the kink of the demand curve, so each consumer purchases the maximum quantity $Q = 56$ units.
+The firm then sets the upfront fee $Z$ equal to the entire consumer surplus that a patient enjoys at this per-unit price:
+\begin{equation*}
+Z = \tfrac{1}{2}(56)(300 - 20) = \$7{,}840.
+\end{equation*}
+
+\vspace{3mm}
+
+Profits under Option B are
+\begin{equation*}
+\underbrace{7{,}840 \cdot 10{,}000}_{\text{Subscription revenue}}
++ \underbrace{(20 - 20) \cdot 56 \cdot 10{,}000}_{\text{Per-unit margin}}
+- \underbrace{8{,}000{,}000}_{\text{Fixed cost}}
+= \$70{,}400{,}000,
+\end{equation*}
+which substantially exceeds the \$$31{,}200{,}000$ profit from part (a) — confirming that the firm strictly prefers Option B.
+
+}}{
+    \vspace*{\fill}
+\begin{center}
+(See next page)
+\end{center}
+\newpage
+}
+
+\vspace{3mm}
+
+\textbf{(d).} Under a pure ``Netflix'' pricing model, the firm charges a subscription fee but does not charge anything per unit
+(i.e., $\$Z > 0$ but $\$Y = 0$).
+Is this the optimal strategy for the monopolist in this setting?
+Why or why not? Explain intuitively in a couple of sentences.
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\vspace{3mm}
+
+A pure Netflix-style contract is not optimal here.
+Unlike streaming services, where the marginal cost of an additional unit is essentially zero, this drug has a strictly positive marginal cost of \$20 per unit.
+If the firm sets $Y = 0$, every additional unit consumed generates a loss equal to the marginal cost, and the firm would be better off raising the per-unit price toward MC.
+The optimum from part (c) sets $Y = MC$ precisely because that is the per-unit price at which the firm captures the largest possible consumer surplus through the fixed fee while not losing money on the units sold.
+You can verify by direct computation that profits with $Y = 0$ and $Z$ set equal to the larger consumer surplus would be lower than the profits in part (c).
+
+}}{\vspace{120mm}}
+
+\vspace*{\fill}
+\begin{center}
+(See next page)
+\end{center}
+\newpage
+
+\vspace{7mm}
+
+\noindent \textbf{Exercise 3: Understanding a health plan [15 points]}\\
+
+\vspace{3mm}
+
+Consider the following PPO health plan:
+\begin{itemize}
+    \item Premium: \$300 per month
+    \item Deductible: \$2,000 per year
+    \item Coinsurance: 20\% (after deductible is met)
+    \item Out-of-pocket maximum: \$4,000 per year
+\end{itemize}
+
+Suppose you were to graph the relationship between out-of-pocket cost on the vertical
+axis and total healthcare spending on the horizontal axis. Your graph would resemble
+the figure shown below:
+
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./final_ex3graph.pdf}
+\end{center}
+
+\vspace{3mm}
+
+\textbf{(a).} For someone who utilized \$2,500 in total healthcare spending this year, what was their total out-of-pocket cost if they had this plan?
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\begin{align*}
+    2,000 + 0.2 \times (2,500 - 2,000) \\
+    &= 2,000 + 0.2 \times 500 \\
+    &= 2,000 + 100 \\
+    &= 2,100.
+\end{align*}
+
+It does not include the premium.
+}}{\vspace{80mm}}
+
+\vspace{3mm}
+
+\textbf{(b).} In the graph above that depicts the relationship between out-of-pocket cost and total healthcare spending, what would the slope $c$ be equal to?
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+The slope $c$ corresponds to the coinsurance rate, which is 20\% or 0.2.
+}}{\vspace{80mm}}
+
+\vspace{3mm}
+
+\textbf{(c).} In the graph above that depicts the relationship between out-of-pocket cost and total healthcare spending, what would the value of $a$ be equal to?
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+$a$ corresponds to out-of-pocket maximum so \$4,000.
+}}{\vspace{80mm}}
+
+\vspace{3mm}
+
+\textbf{(d).} In the graph above that depicts the relationship between out-of-pocket cost and total healthcare spending, what would the value of $d$ be equal to?
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+$d$ corresponds to the deductible so \$2,000.
+}}{\vspace{80mm}}
+
+\vspace{3mm}
+
+\textbf{(e).} In the graph above that depicts the relationship between out-of-pocket cost and total healthcare spending, what would the value of $b$ be equal to?
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+\begin{align*}
+    2000 + 0.2 \times ( b - 2,000) = 4,000\\
+0.2 \times ( b - 2,000) = 2,000\\
+b - 2,000 = 10,000\\
+b = 12,000.
+\end{align*}
+
+}}{\vspace{80mm}}
+
+
+\vspace{3mm}
+
+\textbf{(e).} In the graph that depicts the relationship between out-of-pocket cost and total healthcare spending,
+that is reproduced below so that you can draw on it directly,
+draw another plan that would be ``dominated'' in terms of out-of-pocket cost by the original plan 
+(meaning, it would lead to higher out-of-pocket costs than the original plan)
+until an amount of healthcare spending $e$ that would be on the x-axis between $d$ and $b$,
+and then it would dominate the original plan (meaning, it would lead to lower out-of-pocket costs than the original plan) for any amount of healthcare spending above $e$.
+Explain how premiums would enter the picture and whether they could change the answer to this question.
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{./final_ex3graph.pdf}
+\end{center}
+
+
+\iftoggle{solutions}{
+{\color{darkblue}
+
+Draw a plan above the original plan until $e$ and then below it after $e$.
+Premium would shift the whole curve up by the amount of the premium, so it would not change the answer to this question as long as the premium is the same for both plans.
+However, if premiums differ across plans, then they could change the answer to this question because they would shift the curves up by different amounts, which could lead to one plan dominating the other across all levels of healthcare spending.
+
+}}{\vspace{80mm}}
+
+\vspace*{\fill}
+\begin{center}
+[END OF EXAM]
+\end{center}
+
+\clearpage
+
+\begin{center}
+[Additional space page 1]
+\end{center}
+
+\clearpage
+
+\begin{center}
+[Additional space page 2]
+\end{center}
+
+\clearpage
+
+\begin{center}
+[Additional space page 3]
+\end{center}
+
+\clearpage
+
+\begin{center}
+[Additional space page 4]
+\end{center}
+\clearpage
+
+\begin{center}
+[Additional space page 5]
+\end{center}
+
+
+\end{document}

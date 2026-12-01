@@ -1,0 +1,502 @@
+%---------------------------------------------------------------------
+\section{Introduction}
+%---------------------------------------------------------------------
+\begin{frame}{Hospital Referral Regions (HRRs)}
+
+\newbold{Hospital Referral Regions} (HRRs) are geographic healthcare markets defined by the the Dartmouth Atlas Project to capture where patients receive \emph{tertiary (referral-level) care}.
+\vspace{5mm}
+%The Dartmouth Atlas Project is a long-running research initiative based at Dartmouth College that studies how healthcare is delivered across different regions of the United States.
+
+\textbf{Interpretation:}
+\begin{itemize}
+    \item Reflect \textbf{actual patient flows}, not administrative boundaries
+    \item Capture markets for \textbf{specialized hospital care}
+    \item 306 HRRs in the U.S.
+\end{itemize}
+$\implies$ Define healthcare markets in empirical work on geographic variation
+
+%Bigger than a hospital service market (HSA) but smaller than a state, more relevant for healthcare delivery
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Hospital Referral Regions (HRRs): construction}
+
+\newbold{Hospital Referral Regions} (HRRs) are geographic healthcare markets defined by the the Dartmouth Atlas Project to capture where patients receive \emph{tertiary (referral-level) care}.
+\vspace{5mm}
+%The Dartmouth Atlas Project is a long-running research initiative based at Dartmouth College that studies how healthcare is delivered across different regions of the United States.
+
+\textbf{Construction:}
+\begin{itemize}
+    \item Start from patient-level Medicare data at the ZIP code level (1992-1993)
+    \item Track where patients go for major procedures: Cardiovascular surgery and neurosurgery
+    \item Assign each ZIP code to the referral center where most patients go
+    \item Aggregate ZIP codes into regions based on shared referral patterns
+\end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Introduction}
+
+  \only<1>{
+      \begin{center}
+          \includegraphics[height=0.85\textheight]{input/dartmouth_map_reimbursement.pdf}
+      \end{center}
+  }
+  \only<2>{
+      \begin{center}
+          \includegraphics[height=0.85\textheight]{input/dartmouth_map_reimbursement_McAllen.pdf}
+      \end{center}
+  }
+  \only<3>{
+      \begin{center}
+          \includegraphics[height=0.85\textheight]{input/dartmouth_map_reimbursement_Elpaso.pdf}
+      \end{center}
+  }
+  \vspace{-3mm}
+
+  {\scriptsize From Dartmouth Atlas Project \href{https://www.dartmouthatlas.org/interactive-apps/medicare-reimbursements/}{\underline{website}}.}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Introduction}
+
+  Why are we bothered by variation across regions?
+  \begin{itemize}
+    \item Access to care
+    \item Public money
+    % Who gets it and why?
+    \item Others?
+  \end{itemize}
+  \vspace{5mm}
+
+  These two weeks:
+  \begin{enumerate}
+    \item Should it be equal? Returns to medical care.
+    \item What could be driving it?
+  \end{enumerate} 
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{\textit{The Cost Conundrum} by Atul Gawande}
+
+    Thoughts?
+
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{\textit{The Cost Conundrum}: what could drive differences?}
+
+    McAllen vs. El Paso: what could drive differences?
+    \begin{itemize}
+        \item Patients ``People are not healthy here.''
+        \item Quality (treatment, technology, care)
+        \item Malpractice
+        %But capped in TX
+        \item Doing more while limited return:\\
+        \only<1>{``the across-the-board overuse of medicine.''}\only<2>{\newbold{``the across-the-board overuse of medicine.''}}
+        % Also idea that driven by where docs came from (page 15)
+    \end{itemize}
+    % he rules it out with a simple comparison; economics papers are going to investigate it empirically
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{\textit{The Cost Conundrum}: why an \textit{overuse}?}
+
+    Why are docs in McAllen doing more?
+    \begin{itemize}
+        \item Practice styles: ``And which kind of doctor they were depended on where they came from.''
+        \item Financial incentives: payment system, stakes in hospitals\\
+        ``It's a business after all.''
+    \end{itemize}
+    \vspace{3mm}
+
+    Why not all like McAllen?
+    \begin{itemize}
+        \item Salaries: Mayo clinic
+        \item Accountable care organizations: Grand Junction, Colorado
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\section{Returns to medical care}
+%---------------------------------------------------------------------
+\begin{frame}{The ``flat of the curve'' hypothesis}
+
+    \textbf{Definition:} At high levels of healthcare spending, the marginal returns to additional care are small.\\
+    What does this mean?
+    \begin{itemize}
+        \item McAllen produces ``too much'' healthcare
+        \item We could cut back on healthcare spending \textit{without harming patients} \newbold{?}
+    \end{itemize}
+    \vspace{3mm}
+
+    Baicker, Chandra, Skinner (2012) distinguish two types of inefficiencies:
+    \begin{itemize}
+        \item \textbf{Productive inefficiency}: producing too much of all types of care
+        \item \textbf{Allocative inefficiency}: producing too much of low-value care and too little of high-value care
+    \end{itemize}
+    $\implies$ Do not cut everything blindly!
+
+% Skinner's work: flat of the curve is a production ineffciiency but for him and co-authors, it is an allocative inefficiency
+% It is not that we are producing too mcuh healthcare, but that we are over-producing low value care and under-producing high value care (hence ``allocative inefficiency'')
+% We are not at the productively efficient frontier, but in teh interior PPF2 (fail checklist checks, etc)
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{The ``flat of the curve'' vs. productivity spillovers}
+
+    Evidence against the ``flat of the curve'': \newbold{Chandra and Staiger (2007)}
+    \begin{itemize}
+        \item Problems with the ``flat of the curve'' hypothesis
+        \begin{itemize}
+            \item Why not all McAllen then? (``flat of the curve'' not sufficient to explain variation across regions)
+            \item Needs all regions to be in the range of zero to negative marginal returns, and more so in intensive regions\\
+            $\implies$ Not consistent with evidence
+        \end{itemize}
+        \vspace{3mm}
+
+        \item Alternative hypothesis: treatment-specific \newbold{productivity spillovers}
+        \begin{itemize}
+            \item More people who need intensive treatment in a region\\
+            $\implies$ the region becomes better in that treatment\\
+            $\implies$ more people treated intensively\\
+            $\implies$ but the intensive region becomes worse at non-intensive treatment
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Chandra and Staiger (2007): testing the model using AMI}
+
+    \textbf{Chandra and Staiger (2007)}: Application to Acute Myocardial Infarction (AMI)
+    \begin{itemize}
+        \item Intensive: catheterization (leads to stenting or bypass surgery)
+        \item Non-intensive: drug management and close monitoring
+    \end{itemize}
+    \vspace{3mm}
+
+    They find evidence that are 
+    \begin{itemize}
+        \item Inconsistent with the ``flat of the curve'' hypothesis
+        \item but consistent with model with productivity spillovers
+        \item For example: higher return to intensive treatment in high intensity regions\\
+        $\implies$ not on the flat of the curve but consistent with the spillover model
+    \end{itemize}
+    \vspace{3mm}
+
+    \textbf{Conclusion}: ``Flat of the curve'' unlikely to explain differences across regions\\
+    $\rightarrow$ We should probably not cut healthcare spending across the board
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Going further: variation across regions to variation across providers}
+    
+    Chandra and Staiger (2007)
+    \begin{itemize}
+        \item Should we even expect same treatment rate across regions? \newbold{No.}
+    \end{itemize}
+    \vspace{3mm}
+
+    Should we expect it across providers?
+    \begin{itemize}
+        \item Chandra and Staiger (2020): \newbold{comparative advantages}
+        \item Understanding physician decision making: Chan, Gentzkow and Yu (2022) on radiologists
+    \end{itemize}
+    \vspace{3mm}
+
+    Should we even expect it \textit{within} providers?
+    \begin{itemize}
+        \item {\footnotesize Chu, Handel, Knecht, Kolstad, Malmendier, and Matjeka:
+        ``Thinking vs. Doing: Cognitive Capacity, Decision Making and Medical Diagnosis''}\\
+        $\implies$ cognitive overload within the day $\implies$ more testing
+        % Just reallocate burden of work
+    \end{itemize}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Conclusion on returns to medical care}
+
+  Large variation in healthcare spending across U.S. regions
+  % Don't go too fast and think it's necessarily inefficient
+  \begin{itemize}
+    \item Can't immediately assume it should be equal (Chandra and Staiger, 2007)
+
+    \item Same logic holds across providers: do we want uniform guidelines?
+    \begin{itemize}
+      \item Chandra and Staiger (2020): comparative advantages
+      \item Chan, Gentzkow, Yu (2022): radiologists and diagnostic skills
+    \end{itemize}
+  \end{itemize}
+  \vspace{3mm}
+
+  What is driving this variation across regions? \newbold{That's next!}
+  % Now that convinced you it doesn't have to be equal, let's think about what could be driving it.
+  % Learning and spillovers from Chandra and Staiger. What else?
+  % How come not all McAllen?
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{But first: please take the class survey!}
+
+  $\sim$ 10min intermission to take the class survey
+\end{frame}
+%---------------------------------------------------------------------
+\section{What is driving regional variations?}
+%---------------------------------------------------------------------
+\subsection{Patient versus place effects}
+%---------------------------------------------------------------------
+\begin{frame}{Place vs patient effects: Finkelstein, Gentzkow Williams 2016}
+    \vspace{-15mm}
+    {\scriptsize Finkelstein, Amy, Matthew Gentzkow, and Heidi Williams.
+    ``Sources of geographic variation in health care: Evidence from patient migration.'' The quarterly journal of economics 131, no. 4 (2016): 1681-1726.}
+    \vspace{5mm}
+    
+    Motivation: regional variation in spending could be driven by
+    \begin{enumerate}
+        \item Patients: health, preferences
+        \item Places: supply side such as culture, competition, etc.
+    \end{enumerate}
+    $\implies$ Crucial if we want to think about policy
+    \vspace{5mm}
+    
+    Can we separately identify them? \newbold{Movers design.}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Regional variation 1998 - 2008}
+
+    \only<1>{
+        \begin{center}
+            \includegraphics[height=0.75\textheight]{input/FGW_fig1a.pdf}
+        \end{center}
+    }
+    \only<2>{
+        \begin{center}
+            \includegraphics[height=0.45\textheight]{input/FGW_fig1a.pdf}
+            \includegraphics[height=0.45\textheight]{input/FGW_fig1b.pdf}
+        \end{center}
+    }
+    %Data: 1998 to 2008, all utilization
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Movers design}
+
+    Idea: look at patients who \textbf{move} across regions and see how their healthcare spending changes after the move
+    \begin{itemize}
+        \item What is a move here? Change of residence across regions (HRR)
+        \item If spending changes after the move and converges to the destination's average, then it's a \newbold{place effect}
+        \item If spending does not change after the move, then it's a \newbold{patient effect}
+        \item In between: both matter, and we can estimate the share of each by how much the spending \textit{converges} to the destination's average
+    \end{itemize}
+        
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{What is a move?}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/FGW2016_fig2.pdf}
+    \end{center}
+ 
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Moves in both directions}
+\hypertarget{fgw:moves}{}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/FGW_fig3.pdf}
+    \end{center}
+
+    \vspace{-3mm}
+
+    \hyperlink{fgw:wheremove}{\beamergotobutton{Where do they move?}} \hyperlink{fgw:distancemove}{\beamergotobutton{Distances of moves}}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Main picture: what could it look like?}
+
+    \only<1>{
+        What do you expect it to look like?
+    }
+    \begin{center}
+        \only<2>{\includegraphics[height=0.95\textheight]{input/FGW2016_fig6_1.pdf}}
+        \only<3>{\includegraphics[height=0.85\textheight]{input/FGW2016_fig6_2.pdf}}
+        \only<4>{\includegraphics[height=0.85\textheight]{input/FGW2016_fig6_3.pdf}}
+        \only<5>{\includegraphics[height=0.85\textheight]{input/FGW2016_fig6_4.pdf}}
+    \end{center}   
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Main picture}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/FGW_fig6.pdf}
+    \end{center}   
+    
+    %Positive pre-trends but small
+    %Dissipation? No, flat after move
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{By type of care?}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/FGW_tab4.pdf}
+    \end{center}   
+    
+    %Large patient share for where patients have more agency
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{What correlates with the place effects?}
+
+    \begin{center}
+        \includegraphics[height=0.9\textheight]{input/FGW_fig7.pdf}
+    \end{center}   
+    % Looking for proxies for cost or physician beliefs
+
+    % Interpret patients as Chandra and Staiger endogenous response (spillovers)
+    
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{What correlates with the patient effects?}
+
+    \begin{center}
+        \includegraphics[height=0.9\textheight]{input/FGW_fig8.pdf}
+    \end{center}   
+    % Looking for differences in health status or health preferences
+
+    %A word on measurement error: health better measured in aggressive places that measure it more
+    % Take it into account (see paper for how)
+    % 50% may be this type of measurement error (non classical)
+    
+    %IMPORTANT: Predictor for both is patient health
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Conclusion: patient vs place effects in healthcare utilization}
+
+    This paper
+    \begin{itemize}
+        \item Uses a \newbold{movers design} to separate place from patient effects
+        \item Investigates correlates for each
+    \end{itemize}
+    \vspace{3mm}
+
+    Main conclusions
+    \begin{enumerate}
+        \item Both supply (place) and demand (patient) side factors are key drivers of geographic variation ($\sim$ 50\% each)
+        % Back to context, the surprising part was not that the supply side mattered but rather than the patient side mattered,
+        % because was ruled out by the lietrature as a minor reason for such differences
+        
+        \item Patient effects other than health explain little variation\\
+        $\implies$ It's mostly health, not that much preferences/habits
+    \end{enumerate}
+    
+\end{frame}
+%---------------------------------------------------------------------
+\subsection{Physician practice styles}
+%---------------------------------------------------------------------
+\begin{frame}{Physician preferences vs environment: Molitor 2018}
+    \vspace{-10mm}
+    {\scriptsize Molitor, David.
+    ``The evolution of physician practice styles: evidence from cardiologist migration.'' American Economic Journal: Economic Policy 10, no. 1 (2018): 326-356.}
+    \vspace{5mm}
+    
+    How much differences in aggressive treatment is due to \newbold{physician preferences} versus \newbold{practice environment}?
+    \begin{enumerate}
+        \item Outcome: aggressivity of treatment (catheterization rate for AMI)
+        \item Empirical strategy: movers design $\implies$ cardiologists moving across places
+        \item Results: it's mostly place\\
+        $\implies$ Environment factors explain 60-80\% of variation
+    \end{enumerate}
+
+    %98 to 2012
+
+    %Think about assumption in my MP's way
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Variation in treatment intensity}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/M_fig1.pdf}
+    \end{center}
+
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Main result}
+
+    \begin{center}
+        \includegraphics[height=0.85\textheight]{input/M_fig3.pdf}
+    \end{center}   
+    
+    % No learning over time, no habit formation
+\end{frame}
+%---------------------------------------------------------------------
+\subsection{More on place effects}
+%---------------------------------------------------------------------
+\begin{frame}{Place effects on life expectancy: Finkelstein, Gentzkow, Williams 2020}
+    \vspace{-3mm}
+    {\scriptsize Finkelstein, Amy, Matthew Gentzkow, and Heidi Williams. 
+    ``Place-based drivers of mortality: Evidence from migration.'' American Economic Review 111, no. 8 (2021): 2697-2735.}
+    \vspace{2mm}
+    
+    Do places have a treatment effect on life expectancy? \newbold{Yes.}
+
+    % Tricky part here: cannot have individual effects, because mortality is an absorbing state.
+    % Need to be much more careful about patient unobservables, and is closer to Bronnenberg et al who also don't have individual level data ``cross-sectional movers designs''
+
+    % Method: similar to Oster (2019) ``The first is that the relationship between the treatment of interest and the index of observables is similar to the relationship 
+    % between the treatment of interest and an index of unobservables. Altonji, Elder, and Taber (2005) and Oster (2019) refer to this as the equal selection assumption.'' 
+    % ``The second assumption pins down the overall importance of the unobservables relative to the observables.
+    % Oster (2019) operationalizes this as an assumed value for the R2of a hypothetical regression of the outcome on the treatment, 
+    % the observables, and all the relevant unobservables.12 We will refer to this as the R2assumption.''
+    % ==> they extend it so that weaker assumptions for the R2 using another moment, the variance of teh origin component
+    % ``What distinguishes our strategy from prior work is that we use an additional moment of the data to weaken the R2assumption.
+    % That moment is the variance of the origin component of unobserved health— eta origin in equation (2), which we recall is consistently estimated by the origin fixed effect from equation (3)
+    % The extent to which origins remain predictive of mortality after we control for Hiis a gauge of the extent to which important unobserved components remain.''
+
+        \begin{center}
+            \includegraphics[height=0.7\textheight]{input/FGW2020_fig3.pdf}
+        \end{center}
+
+        \textit{Treatment effects of CZs.}
+   
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{Taking stock}
+        
+    Regional variation in healthcare spending in Medicare
+    \begin{enumerate}
+        \item Some is due to productivity spillovers and comparative advantages
+        \item About half is driven by patients, half is ``place''
+        \item Cardiologists take very little with them: they comply with the environment
+    \end{enumerate}
+    \vspace{3mm}
+
+    Specificity of Medicare: prices ``fixed'' \newbold{Next class}
+    \begin{enumerate}
+        \item Evidence holds prices constant: variation in quantities/intensity
+        \item What about regional variation with private insurance? \newbold{Adds the price.}
+    \end{enumerate}
+    \vspace{3mm}
+
+    What if patients travel for care? \newbold{Next class}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{}
+    \begin{center}
+    \Large \textcolor{maroon}{Wrapping up}
+    \end{center}
+\end{frame}
+%---------------------------------------------------------------------
+\begin{frame}{To next class}
+\begin{itemize}
+    \item \newbold{TO DO}
+    \begin{enumerate}
+        \item Review this class and past material $\implies$ \textit{questions on it?}
+        \item Start prepping for the final!
+    \end{enumerate}
+    \vspace{5mm}
+
+    \item Program for next class
+    \begin{itemize}
+        \item The Geography of Healthcare, part 2
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%---------------------------------------------------------------------
